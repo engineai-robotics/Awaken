@@ -1,0 +1,32 @@
+:root {
+  --font: "Poppins", "OPPO Sans 4.0", "Microsoft YaHei", sans-serif;
+}
+
+body,
+code,
+pre,
+.cin-wordmark,
+.cin-subtitle,
+.lb-tabs button,
+.camera-label,
+.player-time,
+.code-file,
+.code-empty > span,
+.code-footer,
+.code-lines,
+.citation-section pre,
+.citation-section code,
+.gallery-time,
+.gallery-code-label,
+.gallery-code-line {
+  font-family: var(--font);
+}
+
+.cin-wordmark {
+  letter-spacing: -.03em;
+}
+
+.player-time,
+.gallery-time {
+  font-variant-numeric: tabular-nums;
+}

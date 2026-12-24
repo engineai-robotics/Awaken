@@ -1,0 +1,724 @@
+{
+  "times": {
+    "offset": 0,
+    "count": 1658
+  },
+  "poses": {
+    "offset": 13264,
+    "count": 719572
+  },
+  "cameras": {
+    "offset": 2891552,
+    "count": 26528
+  },
+  "joints": {
+    "offset": 2997664,
+    "count": 71294
+  },
+  "version": 2,
+  "frame_count": 1658,
+  "byte_length": 3282840,
+  "root_node": 1,
+  "node_names": [
+    "world",
+    "LINK_BASE",
+    "LINK_HIP_PITCH_L",
+    "LINK_HIP_ROLL_L",
+    "LINK_HIP_YAW_L",
+    "LINK_KNEE_PITCH_L",
+    "LINK_CRANK_B_L",
+    "LINK_CRANK_A_L",
+    "LINK_ANKLE_PITCH_L",
+    "LINK_ANKLE_ROLL_L",
+    "LINK_FOOT_L",
+    "LINK_HIP_PITCH_R",
+    "LINK_HIP_ROLL_R",
+    "LINK_HIP_YAW_R",
+    "LINK_KNEE_PITCH_R",
+    "LINK_CRANK_B_R",
+    "LINK_CRANK_A_R",
+    "LINK_ANKLE_PITCH_R",
+    "LINK_ANKLE_ROLL_R",
+    "LINK_FOOT_R",
+    "LINK_WAIST_YAW",
+    "LINK_SHOULDER_PITCH_L",
+    "LINK_SHOULDER_ROLL_L",
+    "LINK_SHOULDER_YAW_L",
+    "LINK_ELBOW_PITCH_L",
+    "LINK_ELBOW_YAW_L",
+    "LINK_WRIST_PITCH_L",
+    "LINK_WRIST_ROLL_L",
+    "LINK_THUMB_BASE_L",
+    "LINK_THUMB_MID_L",
+    "LINK_THUMB_TIP_L",
+    "LINK_INDEX_BASE_L",
+    "LINK_INDEX_TIP_L",
+    "LINK_MIDDLE_BASE_L",
+    "LINK_MIDDLE_TIP_L",
+    "LINK_SHOULDER_PITCH_R",
+    "LINK_SHOULDER_ROLL_R",
+    "LINK_SHOULDER_YAW_R",
+    "LINK_ELBOW_PITCH_R",
+    "LINK_ELBOW_YAW_R",
+    "LINK_WRIST_PITCH_R",
+    "LINK_WRIST_ROLL_R",
+    "LINK_THUMB_BASE_R",
+    "LINK_THUMB_MID_R",
+    "LINK_THUMB_TIP_R",
+    "LINK_INDEX_BASE_R",
+    "LINK_INDEX_TIP_R",
+    "LINK_MIDDLE_BASE_R",
+    "LINK_MIDDLE_TIP_R",
+    "LINK_HEAD_PITCH",
+    "LINK_HEAD_YAW",
+    "WRIST_STROKE_L_1_HOUSING",
+    "WRIST_STROKE_L_1_ROD",
+    "WRIST_STROKE_L_2_HOUSING",
+    "WRIST_STROKE_L_2_ROD",
+    "WRIST_STROKE_R_1_HOUSING",
+    "WRIST_STROKE_R_1_ROD",
+    "WRIST_STROKE_R_2_HOUSING",
+    "WRIST_STROKE_R_2_ROD",
+    "pink_mug",
+    "toycar_green",
+    "pink_basket",
+    "green_basket"
+  ],
+  "joint_names": [
+    "J00_HIP_PITCH_L",
+    "J01_HIP_ROLL_L",
+    "J02_HIP_YAW_L",
+    "J03_KNEE_PITCH_L",
+    "J04_ANKLE_PITCH_L",
+    "J05_ANKLE_ROLL_L",
+    "J06_HIP_PITCH_R",
+    "J07_HIP_ROLL_R",
+    "J08_HIP_YAW_R",
+    "J09_KNEE_PITCH_R",
+    "J10_ANKLE_PITCH_R",
+    "J11_ANKLE_ROLL_R",
+    "J12_TORSO_YAW",
+    "J13_SHOULDER_PITCH_L",
+    "J14_SHOULDER_ROLL_L",
+    "J15_SHOULDER_YAW_L",
+    "J16_ELBOW_PITCH_L",
+    "J17_ELBOW_YAW_L",
+    "J18_WRIST_PITCH_L",
+    "J19_WRIST_ROLL_L",
+    "J20_THUMB_BASE_L",
+    "J21_THUMB_MID_L",
+    "J22_THUMB_TIP_L",
+    "J23_INDEX_BASE_L",
+    "J24_INDEX_TIP_L",
+    "J25_MIDDLE_BASE_L",
+    "J26_MIDDLE_TIP_L",
+    "J27_SHOULDER_PITCH_R",
+    "J28_SHOULDER_ROLL_R",
+    "J29_SHOULDER_YAW_R",
+    "J30_ELBOW_PITCH_R",
+    "J31_ELBOW_YAW_R",
+    "J32_WRIST_PITCH_R",
+    "J33_WRIST_ROLL_R",
+    "J34_THUMB_BASE_R",
+    "J35_THUMB_MID_R",
+    "J36_THUMB_TIP_R",
+    "J37_INDEX_BASE_R",
+    "J38_INDEX_TIP_R",
+    "J39_MIDDLE_BASE_R",
+    "J40_MIDDLE_TIP_R",
+    "J41_HEAD_PITCH",
+    "J42_HEAD_YAW"
+  ],
+  "source_clip_start_s": 0.0,
+  "source_clip_start_frame": 0,
+  "scan": {
+    "count": 1003595,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sh_degree": 0
+  },
+  "lighting": [
+    {
+      "name": "AutoLight_0",
+      "source_path": "/World/Lighting/AutoLight_0",
+      "intensity": 18498.919921875,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.29600000381469727,
+      "height": 1.0980000495910645,
+      "matrix": [
+        [
+          0.9958685650180656,
+          0.0908063940967751,
+          0.0,
+          6.1709
+        ],
+        [
+          -0.0908063940967751,
+          0.9958685650180656,
+          0.0,
+          1.4253
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.6145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_1",
+      "source_path": "/World/Lighting/AutoLight_1",
+      "intensity": 30448.01953125,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.3400000035762787,
+      "height": 1.0729999542236328,
+      "matrix": [
+        [
+          0.9996527410149539,
+          0.02635142085902489,
+          0.0,
+          6.4084
+        ],
+        [
+          -0.02635142085902489,
+          0.9996527410149539,
+          0.0,
+          4.159
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.6947
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_2",
+      "source_path": "/World/Lighting/AutoLight_2",
+      "intensity": 10360.9697265625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.20000000298023224,
+      "height": 1.1690000295639038,
+      "matrix": [
+        [
+          0.9974904545597517,
+          0.07080108093934628,
+          0.0,
+          6.1193
+        ],
+        [
+          -0.07080108093934628,
+          0.9974904545597517,
+          0.0,
+          -0.7783
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.8086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_3",
+      "source_path": "/World/Lighting/AutoLight_3",
+      "intensity": 32927.23046875,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.3370000123977661,
+      "height": 1.3339999914169312,
+      "matrix": [
+        [
+          0.9980594687311205,
+          0.06226794421011082,
+          0.0,
+          6.2917
+        ],
+        [
+          -0.06226794421011082,
+          0.9980594687311205,
+          0.0,
+          2.9561
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.6815
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_7",
+      "source_path": "/World/Lighting/AutoLight_7",
+      "intensity": 10570.3701171875,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.5590000152587891,
+      "height": 1.2680000066757202,
+      "matrix": [
+        [
+          0.9950382201730568,
+          -0.0994934188518791,
+          0.0,
+          2.7915
+        ],
+        [
+          0.0994934188518791,
+          0.9950382201730568,
+          0.0,
+          -0.4756
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.8102
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_9",
+      "source_path": "/World/Lighting/AutoLight_9",
+      "intensity": 2020.18994140625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.20000000298023224,
+      "height": 0.6970000267028809,
+      "matrix": [
+        [
+          0.9971325452937905,
+          0.07567487770671959,
+          0.0,
+          2.7273
+        ],
+        [
+          -0.07567487770671959,
+          0.9971325452937905,
+          0.0,
+          4.3638
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.6283
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_11",
+      "source_path": "/World/Lighting/AutoLight_11",
+      "intensity": 4248.3798828125,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.20000000298023224,
+      "height": 0.6330000162124634,
+      "matrix": [
+        [
+          0.9974904545597517,
+          0.07080108093934628,
+          0.0,
+          2.6816
+        ],
+        [
+          -0.07080108093934628,
+          0.9974904545597517,
+          0.0,
+          3.7353
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.6952
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "AutoLight_12",
+      "source_path": "/World/Lighting/AutoLight_12",
+      "intensity": 5613.85009765625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6550.0,
+      "color": [
+        1.039407730102539,
+        0.9840429425239563,
+        1.042027235031128
+      ],
+      "width": 1.225000023841858,
+      "height": 0.7390000224113464,
+      "matrix": [
+        [
+          0.7313537016191705,
+          0.0,
+          0.6819983600624986,
+          7.8005
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.3922
+        ],
+        [
+          -0.6819983600624986,
+          0.0,
+          0.7313537016191705,
+          2.762
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "RoomFill_WestBed",
+      "source_path": "/World/Lighting/RoomFill_WestBed",
+      "intensity": 36000.0,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.3499999940395355,
+      "height": 1.2000000476837158,
+      "matrix": [
+        [
+          0.9118415112133096,
+          0.06104853953485689,
+          0.40597799724725075,
+          2.35
+        ],
+        [
+          -0.05577061598778325,
+          0.9981347984218669,
+          -0.024830678035087966,
+          0.9
+        ],
+        [
+          -0.40673664307580026,
+          0.0,
+          0.9135454576426009,
+          3.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "RoomFill_Central",
+      "source_path": "/World/Lighting/RoomFill_Central",
+      "intensity": 35000.0,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6050.0,
+      "color": [
+        1.083809733390808,
+        0.9790011048316956,
+        0.9612253904342651
+      ],
+      "width": 0.3499999940395355,
+      "height": 1.2000000476837158,
+      "matrix": [
+        [
+          0.9641241799135144,
+          0.06104853953485689,
+          0.2583362954111446,
+          4.5
+        ],
+        [
+          -0.05896836099394749,
+          0.9981347984218669,
+          -0.015800524707315144,
+          -0.15
+        ],
+        [
+          -0.25881904510252074,
+          0.0,
+          0.9659258262890683,
+          3.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "geometry": {
+    "source_triangles": 881521,
+    "exported_triangles": 881521,
+    "materials": 53,
+    "textures": 46,
+    "glb_bytes": 59884792
+  },
+  "image_size": [
+    640,
+    544
+  ],
+  "projection": {
+    "intrinsics_fx_fy_cx_cy": [
+      233.771252,
+      233.736556,
+      326.6343385,
+      271.327009
+    ]
+  },
+  "wrist_actuators": [
+    {
+      "name": "WRIST_STROKE_L_1",
+      "forearm": "LINK_ELBOW_YAW_L",
+      "wrist": "LINK_WRIST_ROLL_L",
+      "forearm_anchor": [
+        0.0231917147,
+        -0.0027810007,
+        -0.0143559035
+      ],
+      "wrist_anchor": [
+        0.0180614647,
+        -0.0107594142,
+        0.0032432235
+      ],
+      "forearm_orientation": [
+        0.0,
+        0.6297957301,
+        0.0130430292,
+        0.7766512632
+      ]
+    },
+    {
+      "name": "WRIST_STROKE_L_2",
+      "forearm": "LINK_ELBOW_YAW_L",
+      "wrist": "LINK_WRIST_ROLL_L",
+      "forearm_anchor": [
+        -0.0153719503,
+        -0.0021697427,
+        -0.0228835121
+      ],
+      "wrist_anchor": [
+        -0.0180614628,
+        -0.0101868426,
+        -0.0047446624
+      ],
+      "forearm_orientation": [
+        0.0,
+        0.621981442,
+        0.0127402656,
+        0.7829283476
+      ]
+    },
+    {
+      "name": "WRIST_STROKE_R_1",
+      "forearm": "LINK_ELBOW_YAW_R",
+      "wrist": "LINK_WRIST_ROLL_R",
+      "forearm_anchor": [
+        0.0231917147,
+        0.0027809988,
+        -0.0143559035
+      ],
+      "wrist_anchor": [
+        0.0180614628,
+        0.0107594142,
+        0.0032432235
+      ],
+      "forearm_orientation": [
+        0.0,
+        0.6297957301,
+        -0.0130430199,
+        0.7766512632
+      ]
+    },
+    {
+      "name": "WRIST_STROKE_R_2",
+      "forearm": "LINK_ELBOW_YAW_R",
+      "wrist": "LINK_WRIST_ROLL_R",
+      "forearm_anchor": [
+        -0.0153719503,
+        0.0021697409,
+        -0.0228835121
+      ],
+      "wrist_anchor": [
+        -0.0180614647,
+        0.0101868426,
+        -0.0047446624
+      ],
+      "forearm_orientation": [
+        0.0,
+        0.621981442,
+        -0.0127402563,
+        0.782928288
+      ]
+    }
+  ],
+  "provenance": {
+    "wrist_actuators": "Wrist actuator ball-joint mounts from t800pro_parallel_wrist_spherical.usdz (81e8a33906f39e626bb009e08fdd2dfa09eac5ab2b60b8be79ca6e03d7d90935); solve each telescopic pair from the sampled forearm and palm poses.",
+    "web_motion": {
+      "method": "Bounded planar support-foot stabilization on the T800 leg poses.",
+      "original_binary": "assets/home1-replay/replay-rotation-regrasp.bin.gz",
+      "original_sha256": "bcb489b59ead0cb0d200c2fe110fbf6493dce62273a90e20cda04175e2b07498",
+      "display_sha256": "d64437e77c2f1ec065ba619c2a36466f82749455571fc15107e60a8276169161"
+    },
+    "run": "home1-rotation-refined-local",
+    "state": "VisualRig forward kinematics and recorded world transforms from the native render input.",
+    "mesh": "Verified native USD scene and robot, exported to GLB with embedded textures.",
+    "scan": "Composed native USD Gaussian field encoded as SPZ.",
+    "camera": "Frame-aligned left-eye display camera. Original source timestamps, intrinsics, robot and object tracks retained.",
+    "source_frame_range": [
+      0,
+      1657
+    ],
+    "start_frame_original": 0,
+    "pose_input_sha256": "d3a5ddb1a1146f3edcad380a42c12a2f5cb7d9215799748c4e060d8c2dfb2eb4",
+    "scene_sha256": "b2e40dd247952b1342bb53dc7cddc83f28666050c44e1a3e7cc719cc3579d4f0",
+    "robot_sha256": "81e8a33906f39e626bb009e08fdd2dfa09eac5ab2b60b8be79ca6e03d7d90935",
+    "web_materials": "Home1 floor preserves the authored linear color ratios in the glTF material range.",
+    "lighting": "Active RectLight transforms, dimensions, intensity, exposure and enabled color temperatures from the native render USD. Two fixtures share power with WebGL shadow lights.",
+    "alignment": {
+      "method": "Depth-based reprojection with bidirectional flow, contour and foreground constraints. Bounded, temporally regularized optical-frame corrections.",
+      "input_video_sha256": "d8185991354637696fa3d83196592ea571d83022795ef6f5b9844726a1584279",
+      "observations_sha256": "010f0d3f3f9e1b94814cd6c8c8145367be40c57337522d2a42d4852d6abc7e7e",
+      "aligned_input_sha256": "072c706402fd1cb30ac8d26f83070af3cb8a74b4336b1a3046e2c49288d48769",
+      "render_worker_sha256": "0008f063e9267c7ba115e19188e626d04a169ce394978e16a505942930f7c81e",
+      "render_scope": "Isaac Sim 6.2 visual replay. Head yaw assembly hidden from its own sensor, 75 mm near plane. No new physics steps.",
+      "video_sha256": "26d0000e7ffa14707ab9c67d1e871ed33596f9389ebeecf30408887bb9bdc14e",
+      "camera_sha256": "2d115a6c8a65a484fcdfb96baceda786ecb8c9f6ae3d0969016a5cfc55a8801e",
+      "max_pts_error_s": 5.553777775446633e-06
+    }
+  },
+  "lighting_profile": {
+    "environment_intensity": 0.35,
+    "fill_intensity": 0.18,
+    "shadow_fixtures": [
+      "AutoLight_0",
+      "AutoLight_3"
+    ]
+  }
+}

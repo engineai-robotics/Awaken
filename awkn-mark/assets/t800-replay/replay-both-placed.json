@@ -1,0 +1,482 @@
+{
+  "times": {
+    "offset": 0,
+    "count": 3652
+  },
+  "poses": {
+    "offset": 29216,
+    "count": 1380456
+  },
+  "cameras": {
+    "offset": 5551040,
+    "count": 58432
+  },
+  "joints": {
+    "offset": 5784768,
+    "count": 157036
+  },
+  "version": 2,
+  "frame_count": 3652,
+  "byte_length": 6412912,
+  "root_node": 1,
+  "node_names": [
+    "world",
+    "LINK_BASE",
+    "LINK_HIP_PITCH_L",
+    "LINK_HIP_ROLL_L",
+    "LINK_HIP_YAW_L",
+    "LINK_KNEE_PITCH_L",
+    "LINK_CRANK_B_L",
+    "LINK_CRANK_A_L",
+    "LINK_ANKLE_PITCH_L",
+    "LINK_ANKLE_ROLL_L",
+    "LINK_FOOT_L",
+    "LINK_HIP_PITCH_R",
+    "LINK_HIP_ROLL_R",
+    "LINK_HIP_YAW_R",
+    "LINK_KNEE_PITCH_R",
+    "LINK_CRANK_B_R",
+    "LINK_CRANK_A_R",
+    "LINK_ANKLE_PITCH_R",
+    "LINK_ANKLE_ROLL_R",
+    "LINK_FOOT_R",
+    "LINK_WAIST_YAW",
+    "LINK_SHOULDER_PITCH_L",
+    "LINK_SHOULDER_ROLL_L",
+    "LINK_SHOULDER_YAW_L",
+    "LINK_ELBOW_PITCH_L",
+    "LINK_ELBOW_YAW_L",
+    "LINK_WRIST_PITCH_L",
+    "LINK_WRIST_ROLL_L",
+    "LINK_THUMB_BASE_L",
+    "LINK_THUMB_MID_L",
+    "LINK_THUMB_TIP_L",
+    "LINK_INDEX_BASE_L",
+    "LINK_INDEX_TIP_L",
+    "LINK_MIDDLE_BASE_L",
+    "LINK_MIDDLE_TIP_L",
+    "LINK_SHOULDER_PITCH_R",
+    "LINK_SHOULDER_ROLL_R",
+    "LINK_SHOULDER_YAW_R",
+    "LINK_ELBOW_PITCH_R",
+    "LINK_ELBOW_YAW_R",
+    "LINK_WRIST_PITCH_R",
+    "LINK_WRIST_ROLL_R",
+    "LINK_THUMB_BASE_R",
+    "LINK_THUMB_MID_R",
+    "LINK_THUMB_TIP_R",
+    "LINK_INDEX_BASE_R",
+    "LINK_INDEX_TIP_R",
+    "LINK_MIDDLE_BASE_R",
+    "LINK_MIDDLE_TIP_R",
+    "LINK_HEAD_PITCH",
+    "LINK_HEAD_YAW",
+    "SteelCart",
+    "Basket_Middle_01",
+    "LeftThighLowerAirDuctMiddle01",
+    "UpperThighFrameMiddle02"
+  ],
+  "joint_names": [
+    "J00_HIP_PITCH_L",
+    "J01_HIP_ROLL_L",
+    "J02_HIP_YAW_L",
+    "J03_KNEE_PITCH_L",
+    "J04_ANKLE_PITCH_L",
+    "J05_ANKLE_ROLL_L",
+    "J06_HIP_PITCH_R",
+    "J07_HIP_ROLL_R",
+    "J08_HIP_YAW_R",
+    "J09_KNEE_PITCH_R",
+    "J10_ANKLE_PITCH_R",
+    "J11_ANKLE_ROLL_R",
+    "J12_TORSO_YAW",
+    "J13_SHOULDER_PITCH_L",
+    "J14_SHOULDER_ROLL_L",
+    "J15_SHOULDER_YAW_L",
+    "J16_ELBOW_PITCH_L",
+    "J17_ELBOW_YAW_L",
+    "J18_WRIST_PITCH_L",
+    "J19_WRIST_ROLL_L",
+    "J20_SHOULDER_PITCH_R",
+    "J21_SHOULDER_ROLL_R",
+    "J22_SHOULDER_YAW_R",
+    "J23_ELBOW_PITCH_R",
+    "J24_ELBOW_YAW_R",
+    "J25_WRIST_PITCH_R",
+    "J26_WRIST_ROLL_R",
+    "J27_HEAD_PITCH",
+    "J28_HEAD_YAW",
+    "J29_THUMB_BASE_L",
+    "J30_THUMB_MID_L",
+    "J31_THUMB_TIP_L",
+    "J32_INDEX_BASE_L",
+    "J33_INDEX_TIP_L",
+    "J34_MIDDLE_BASE_L",
+    "J35_MIDDLE_TIP_L",
+    "J36_THUMB_BASE_R",
+    "J37_THUMB_MID_R",
+    "J38_THUMB_TIP_R",
+    "J39_INDEX_BASE_R",
+    "J40_INDEX_TIP_R",
+    "J41_MIDDLE_BASE_R",
+    "J42_MIDDLE_TIP_R"
+  ],
+  "source_clip_start_s": 28.024739,
+  "source_clip_start_frame": 862,
+  "scan": {
+    "count": 1886648,
+    "matrix": [
+      [
+        -0.9999790135087454,
+        0.006403810258205856,
+        -0.0009817108802000095,
+        -0.2445646870066771
+      ],
+      [
+        -0.006426277234164406,
+        -0.9996691311315142,
+        0.0249064494393086,
+        0.11425423140679838
+      ],
+      [
+        -0.0008218898862169661,
+        0.024912235486605188,
+        0.9996893042441112,
+        -0.060376830656016144
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sh_degree": 3
+  },
+  "lighting": [
+    {
+      "name": "Ceiling_00",
+      "source_path": "/world/RecordedFixtures/Ceiling_00",
+      "intensity": 82193.6015625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 5899.2001953125,
+      "color": [
+        1.0991255044937134,
+        0.977087676525116,
+        0.9350801706314087
+      ],
+      "width": 0.20000000298023224,
+      "height": 1.1430000066757202,
+      "matrix": [
+        [
+          0.008028412331944734,
+          0.999967771778385,
+          0.0,
+          3.8105
+        ],
+        [
+          -0.999967771778385,
+          0.008028412331944734,
+          0.0,
+          0.4542
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0197
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ceiling_02",
+      "source_path": "/world/RecordedFixtures/Ceiling_02",
+      "intensity": 91917.8515625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 5899.2001953125,
+      "color": [
+        1.0991255044937134,
+        0.977087676525116,
+        0.9350801706314087
+      ],
+      "width": 0.20000000298023224,
+      "height": 1.1230000257492065,
+      "matrix": [
+        [
+          0.030189666876346055,
+          -0.9995441881247148,
+          0.0,
+          -0.1898
+        ],
+        [
+          0.9995441881247148,
+          0.030189666876346055,
+          0.0,
+          0.4507
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ceiling_03",
+      "source_path": "/world/RecordedFixtures/Ceiling_03",
+      "intensity": 48295.19921875,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 5899.2001953125,
+      "color": [
+        1.0991255044937134,
+        0.977087676525116,
+        0.9350801706314087
+      ],
+      "width": 0.20000000298023224,
+      "height": 1.1380000114440918,
+      "matrix": [
+        [
+          0.013264150624608173,
+          -0.9999120272845045,
+          0.0,
+          0.0234
+        ],
+        [
+          0.9999120272845045,
+          0.013264150624608173,
+          0.0,
+          -2.3571
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0709
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ceiling_24",
+      "source_path": "/world/RecordedFixtures/Ceiling_24",
+      "intensity": 85000.0,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 6000.0,
+      "color": [
+        1.088810682296753,
+        0.9783846139907837,
+        0.9526059031486511
+      ],
+      "width": 0.21699999272823334,
+      "height": 0.6420000195503235,
+      "matrix": [
+        [
+          0.020767967519413788,
+          0.9997843225041655,
+          0.0,
+          11.5192
+        ],
+        [
+          -0.9997843225041655,
+          0.020767967519413788,
+          0.0,
+          0.449
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.9322
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "RackTop_01",
+      "source_path": "/world/RecordedFixtures/RackTop_01",
+      "intensity": 25606.2890625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 5723.10009765625,
+      "color": [
+        1.1181672811508179,
+        0.9746138453483582,
+        0.9035151600837708
+      ],
+      "width": 0.05999999865889549,
+      "height": 1.0975005626678467,
+      "matrix": [
+        [
+          2.0124075451303235e-16,
+          -1.0,
+          -9.384010496231708e-17,
+          1.6780133163259536
+        ],
+        [
+          0.9063077870366499,
+          2.220446049250313e-16,
+          -0.42261826174069944,
+          -1.06
+        ],
+        [
+          0.42261826174069944,
+          0.0,
+          0.9063077870366499,
+          1.9085
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "RackTop_02",
+      "source_path": "/world/RecordedFixtures/RackTop_02",
+      "intensity": 14293.400390625,
+      "exposure": 0.0,
+      "normalize": false,
+      "color_temperature_k": 5723.10009765625,
+      "color": [
+        1.1181672811508179,
+        0.9746138453483582,
+        0.9035151600837708
+      ],
+      "width": 0.05999999865889549,
+      "height": 1.3771331310272217,
+      "matrix": [
+        [
+          2.0124075451303235e-16,
+          -1.0,
+          -9.384010496231708e-17,
+          3.4210450070332348
+        ],
+        [
+          0.9063077870366499,
+          2.220446049250313e-16,
+          -0.42261826174069944,
+          -1.06
+        ],
+        [
+          0.42261826174069944,
+          0.0,
+          0.9063077870366499,
+          1.9033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "geometry": {
+    "source_triangles": 1709792,
+    "exported_triangles": 1709816,
+    "materials": 73,
+    "textures": 51,
+    "glb_bytes": 100144048,
+    "cart_backing_triangles": 24
+  },
+  "image_size": [
+    640,
+    544
+  ],
+  "projection": {
+    "intrinsics_fx_fy_cx_cy": [
+      232.354258,
+      232.2503565,
+      316.477372,
+      269.224871
+    ]
+  },
+  "provenance": {
+    "web_motion": {
+      "method": "Bounded planar support-foot stabilization on the T800 leg poses.",
+      "original_binary": "assets/t800-replay/replay-both-placed.bin.gz",
+      "original_sha256": "89c65df19e8b1145ad64864d6759484585c8eb50868c94a9db12b9be5f2760c3",
+      "display_sha256": "9000c6c90edc42850a9f1356ed7d8195bd8ce2bccae29b884c9d1aa0be75efd1"
+    },
+    "run": "black-placement-v1-tail",
+    "state": "VisualRig forward kinematics and recorded world transforms from the native render input.",
+    "mesh": "Verified native USD scene and robot, exported to GLB with embedded textures.",
+    "scan": "Composed native USD Gaussian field encoded as SPZ.",
+    "camera": "Frame-aligned left-eye display camera. Original source timestamps, intrinsics, robot and object tracks retained.",
+    "source_frame_range": [
+      862,
+      4513
+    ],
+    "start_frame_original": 860,
+    "pose_input_sha256": "9f96de9790630b6af3a886421b23045b88c55f14364a09b329ed2baf1ccea7f2",
+    "scene_sha256": "edf47ddc3f30c34e86ed4bbf8168992848985c1c94f412baa1167623561942c3",
+    "robot_sha256": "b15a22babc7bae67e5c2918b394943c679f4678a65120c66ab248be6599f72e5",
+    "web_materials": "Black part base-color attenuation for the WebGL lighting inside the scanned bin.",
+    "lighting": "Active RectLight transforms, dimensions, intensity, exposure and enabled color temperatures from the native render USD. Two fixtures share power with WebGL shadow lights.",
+    "web_cart": "Double-sided opaque cargo basket and 20 mm foam pads seated against the visible workpieces in the first recorded frame. The pads sit on solid backing from the tray floor.",
+    "alignment": {
+      "method": "Depth-based reprojection with bidirectional flow, contour and foreground constraints. Bounded, temporally regularized optical-frame corrections.",
+      "input_video_sha256": "24a512585f3c313a96ad3651af939aa58d62ea119a57bebc6006a5f5d1971bb9",
+      "observations_sha256": "5b0c5a9e3c5f1329bb33d7a3a5c260e3131fa2a8c890b67d647d629b54078bc6",
+      "aligned_input_sha256": "ef639335162eb81b525ea7128d30aa1740389358e48f66aff640f42b2f2ebdea",
+      "render_worker_sha256": "c7095311e092695e1c9aff5a251338318afcc78ad766e087c92c57b3b15e08a4",
+      "render_scope": "Isaac Sim 6.2 visual replay. Head yaw assembly hidden from its own sensor, 75 mm near plane. No new physics steps.",
+      "video_sha256": "5fade84ca513fad7af3b3bec0d8091f3bdfdfd2b098d7d67c6de1f0c99f8837f",
+      "camera_sha256": "b7731eb5ec7c96bcb4f768885723cb4c81eb86728903ca3ebd666032fd56ea4e",
+      "max_pts_error_s": 5.5555555604769324e-06
+    },
+    "color_grade": {
+      "scope": "Factory2 simulation left eye only, before encoding. Unmodified real RGB source, camera and motion tracks.",
+      "method": "Smooth aisle and rack tone curves, exposure, white balance, lens shading, selective color and highlight roll-off.",
+      "script": "scripts/grade_factory2.py",
+      "script_sha256": "a536a41b4720fb55580dc517bece59bb5d08a87dcede122c442379985f813926",
+      "poster_sha256": "1a9e4376755e6b1f29e5c6df022ca7d1b8c1d70574c1220446afa2ec3e12d8d2",
+      "native_rgb24_sha256": "959619ac97149b35d0eceb2e0069f056425e4fa1bc7c7c49e5a476c52cef95ba"
+    },
+    "render_liner": {
+      "method": "Basket-local foam and backing transforms from the replay GLB, applied to the Isaac Sim session layer before capture.",
+      "top_world_m": {
+        "WhiteFoam40": 0.740617939,
+        "BlackFoam20": 0.761
+      }
+    }
+  },
+  "lighting_profile": {
+    "environment_intensity": 0.4,
+    "fill_intensity": 0.18,
+    "shadow_fixtures": [
+      "Ceiling_00",
+      "RackTop_01"
+    ]
+  }
+}

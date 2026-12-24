@@ -1,0 +1,67 @@
+/* Additional characters used in the report and evaluation form. */
+@font-face {
+  font-family: 'OPPO Sans 4.0';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("assets/fonts/oppo-sans-4-mark-extra.woff2?v=9fa53f01f69c") format('woff2');
+  unicode-range: U+03C0,U+2212,U+2264,U+2265,U+4E66,U+5357,U+5426,U+59D3,U+5F80,U+6258,U+65E2,U+6620,U+6635,U+66FF,U+767B,U+9192,U+98DE,U+9EC4;
+}
+
+:root {
+  --font: "Poppins", "OPPO Sans 4.0", "Microsoft YaHei", sans-serif;
+  --display: var(--font);
+  --mono: var(--font);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
+}
+
+:lang(zh-CN) .hero-title-subtitle,
+:lang(zh-CN) .intro-copy > p {
+  font-family: var(--font);
+}
+
+.site-header .brand {
+  gap: 10px;
+}
+
+.site-header .logo-wrap {
+  display: block;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.site-header .logo-wrap img {
+  position: absolute;
+  top: calc(-10500% / 215);
+  left: calc(-9600% / 215);
+  width: calc(128000% / 215);
+  max-width: none;
+  height: auto;
+}
+
+.site-header .brand-divider {
+  display: none;
+}
+
+.site-header .brand-name {
+  font-size: clamp(16px, 1.45vw, 20px);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .site-header .logo-wrap {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+}

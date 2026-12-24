@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" class="benchmark-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta content="#ffffff" name="theme-color" />
+    <meta content="EngineAI AWKN-Mark: a whole-body locomanipulation simulation benchmark for the full-size T800 humanoid. Explore 18 tasks, Real2Sim consistency experiments, and the complete pipeline from assets to evaluation." name="description" />
+    <title>EngineAI AWKN-Mark — Whole-Body Intelligence Simulation Benchmark</title>
+    <link href="assets/favicon.svg?v=54b28b83e52a" rel="icon" type="image/svg+xml" />
+    <link href="../awaken-hi/media/fonts/fonts.css?v=10" rel="stylesheet" />
+    <link href="styles.css?v=1be53eb27727" rel="stylesheet" />
+    <link href="design.css?v=6972b5745dcc" rel="stylesheet" />
+    <link href="report.css?v=7dfb1aba2a01" rel="stylesheet" />
+    <script defer="" src="data.js?v=9025e95f391d"></script>
+    <script defer="" src="app.js?v=80ed2c90bcfa"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"> Skip to content </a>
+    <header class="site-header">
+  <div class="header-bar">
+    <a aria-label="EngineAI AWKN-Mark home" class="brand" href="#hero">
+  <span class="logo-wrap">
+    <img alt="ENGINEAI" height="58" src="assets/engineai-logo-source.png" width="176" />
+  </span>
+  <span class="brand-divider"> </span>
+  <span class="brand-name"> EngineAI AWKN-Mark<span class="brand-dot">.</span> </span>
+</a>
+
+    <nav aria-label="Site pages" class="page-nav">
+      <a aria-current="page" data-page="benchmark" href="index.html?lang=en">Benchmark</a>
+      <a aria-current="false" data-page="evaluation" href="eval.html?lang=en">Apply for Evaluation</a>
+    </nav>
+    <div class="header-controls">
+      <div class="language-picker" id="language-switch" role="group" aria-label="Language">
+  <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中文</button>
+</div>
+
+      <button
+  aria-controls="site-chapters"
+  aria-expanded="false"
+  aria-label="Open menu"
+  class="menu-toggle"
+  type="button"
+>
+  <span> </span>
+  <span> </span>
+</button>
+
+    </div>
+  </div>
+  <nav aria-label="Benchmark sections" class="chapter-nav" id="site-chapters">
+  <a href="#benchmark">Overview</a>
+  <a href="#showcase">Gallery</a>
+  <a href="#tasks">Task distribution</a>
+  <a href="#pipeline">System framework</a>
+  <a href="#real2sim">Real2Sim</a>
+  <a href="#leaderboard">Leaderboard</a>
+</nav>
+
+  <span class="reading-progress" aria-hidden="true"></span>
+</header>
+
+    <main id="main">
+      <nav class="contents-nav" id="site-contents" aria-labelledby="contents-heading">
+        <span class="contents-heading" id="contents-heading">Contents</span>
+        <div class="contents-body">
+          <span class="contents-track" aria-hidden="true"></span>
+          <ol class="contents-list"></ol>
+        </div>
+      </nav>
+      <section aria-labelledby="hero-title" class="hero" id="hero">
+  <div aria-hidden="true" class="hero-media">
+    <video
+      id="hero-video"
+      loop=""
+      muted=""
+      playsinline=""
+      poster="assets/gallery/hang-clothes.webp"
+      preload="none"
+      tabindex="-1"
+    >
+      <source src="assets/gallery/hang-clothes.mp4?v=mark2" type="video/mp4" />
+    </video>
+  </div>
+  <div aria-hidden="true" class="hero-shade"></div>
+  <div class="hero-content wrap">
+    <h1 id="hero-title">
+      <span class="hero-title-name">
+        <span class="hero-engineai"><img src="assets/engineai-logo-source.png" alt="EngineAI" width="1280" height="424" /></span>
+        AWKN-Mark
+      </span>
+      <span class="hero-title-subtitle">Whole-Body Intelligence Simulation Benchmark</span>
+    </h1>
+    <div class="hero-actions">
+      <ul class="hero-action-group" aria-label="Project resources">
+        <li>
+          <a class="button button-video" href="https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 9h.01M15 9h.01m-5.5 3q2.5 2 5 0M7 17l-3-3-2 2 5 5h10l5-5-2-2-3 3" /></svg>
+            Dataset
+          </a>
+        </li>
+        <li>
+          <a class="button button-video" href="eval.html?lang=en">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5H5v15h15v-9M10 14 20 4m-7 0h7v7" /></svg>
+            Apply for Evaluation
+          </a>
+        </li>
+        <li>
+          <a class="button button-video" href="https://github.com/engineai-robotics/Awaken-HI" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" class="hero-resource-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            GitHub (Training Code)
+          </a>
+        </li>
+        <li>
+          <button class="button button-video hero-resource" disabled type="button">
+            <svg aria-hidden="true" class="hero-resource-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            GitHub (Simulation Environment)
+            <small>Coming soon</small>
+          </button>
+        </li>
+        <li>
+          <button class="button button-video hero-resource" disabled type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z M14 3v5h4 M10 12h5m-5 4h5" /></svg>
+            arXiv
+            <small>Coming soon</small>
+          </button>
+        </li>
+        <li>
+          <a class="button button-orange" href="#showcase">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h5v5H5Zm9 0h5v5h-5ZM5 14h5v5H5Zm9 0h5v5h-5Z" /></svg>
+            Tasks
+          </a>
+        </li>
+        <li>
+          <a class="button button-video" href="#leaderboard">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V10h6v10m0 0V4h6v16m0 0v-7h6v7H3Z" /></svg>
+            Leaderboard
+          </a>
+        </li>
+        <li>
+          <button class="button button-video" data-video="demo-hang-clothes">
+            <svg aria-hidden="true" class="play-icon" viewBox="0 0 24 24">
+              <path d="m9 6 9 6-9 6Z" />
+            </svg>
+            Watch demo
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <button aria-label="Play background video" class="hero-pause" title="Play background video" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z" /></svg>
+  </button>
+  <div class="hero-bottom wrap">
+    <a aria-label="Explore the benchmark" href="#benchmark">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6" /></svg>
+    </a>
+  </div>
+</section>
+
+<div class="hero-runway" aria-hidden="true"></div>
+
+<section aria-labelledby="benchmark-title" class="section benchmark wrap" id="benchmark">
+  <div class="intro-grid">
+    <div class="intro-copy">
+      <h2 id="benchmark-title">Overview</h2>
+      <p>AWKN-Mark comprises 18 tasks divided into 62 stages to evaluate whole-body manipulation in humanoid robots. Real2Sim results show strong agreement between simulation and real-world performance, with Pearson r = 0.893 and MMRV = 0.079.</p>
+    </div>
+    <div class="hero-landing" id="hero-landing">
+      <button class="landing-pause" type="button" aria-label="Pause simulation preview" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h3v12H8Zm5 0h3v12h-3Z" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div>
+      <strong>
+        18
+        <span>  </span>
+      </strong>
+      <p>Tasks</p>
+    </div>
+    <div>
+      <strong>
+        62
+        <span>  </span>
+      </strong>
+      <p>Scored stages in the report</p>
+    </div>
+    <div>
+      <strong>1,800</strong>
+      <p>Teleoperated demonstrations</p>
+    </div>
+    <div>
+      <strong class="real-cycle">Real-Sim-Real</strong>
+      <p>Sim-to-real evaluation</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="showcase-title" class="showcase-section" id="showcase">
+  <div class="wrap">
+    <div class="showcase-heading">
+      <div>
+        <h2 id="showcase-title">Gallery</h2>
+      </div>
+      <button
+        class="gallery-motion-toggle button button-outline"
+        id="gallery-motion-toggle"
+        aria-pressed="false"
+        type="button"
+      >
+        Pause  <span aria-hidden="true">Ⅱ</span>
+      </button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid" aria-label="Simulation demo gallery"></div>
+    <div
+      class="comparison-player"
+      id="comparison-player"
+      aria-labelledby="comparison-title"
+      data-mode="replay"
+    >
+      <div class="comparison-heading">
+        <div>
+          <h3 id="comparison-title">Simulation result</h3>
+        </div>
+      </div>
+      <div class="comparison-stage">
+        <div class="replay-scenes" id="comparison-scenes" role="radiogroup" aria-label="Playback"></div>
+        <div class="replay-view" id="t800-replay-view">
+          <div class="replay-viewport" id="t800-replay-viewport">
+            <canvas
+              id="t800-replay"
+              width="1280"
+              height="800"
+              tabindex="0"
+              aria-label="T800 3D recorded replay: drag to orbit, arrow keys to adjust the camera, plus and minus to zoom, Home to restore the default view"
+              aria-describedby="t800-replay-hint"
+            ></canvas>
+            <div class="replay-joint-hud">
+              <span>T800 · Joint state</span
+              ><canvas
+                id="t800-replay-joints"
+                width="188"
+                height="30"
+                aria-label="Current recorded joint angles"
+              ></canvas>
+            </div>
+            <div class="replay-zoom" role="group" aria-label="Camera zoom">
+              <button type="button" data-replay-zoom="in" aria-label="Zoom in">＋</button
+              ><button type="button" data-replay-zoom="out" aria-label="Zoom out">−</button>
+            </div>
+            <button id="t800-replay-retry" class="replay-retry" type="button" hidden>
+              Retry 3D loading
+            </button>
+            <p class="replay-status" id="t800-replay-status" role="status"></p>
+          </div>
+        </div>
+        <details class="replay-prompts" id="comparison-prompts" open>
+          <summary>
+            <span>Prompt sequence</span>
+            <span class="prompt-count" id="comparison-prompt-count" role="status" aria-live="polite" aria-atomic="true"></span>
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg>
+          </summary>
+          <ol class="prompt-sequence" id="comparison-chapters" aria-label="Task prompts"></ol>
+        </details>
+        <div class="comparison-reference" id="comparison-reference">
+          <div
+            class="comparison-frame"
+            id="comparison-frame"
+            role="slider"
+            tabindex="0"
+            aria-label="Real / simulation image divider"
+            aria-describedby="comparison-hint"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-orientation="horizontal"
+            aria-valuenow="50"
+            aria-valuetext="Real view 50%, simulation view 50%"
+          >
+            <canvas id="comparison-canvas" width="640" height="544"
+              >Real / simulation left-eye comparison.</canvas
+            >
+            <span class="comparison-label comparison-label-real">Real left eye</span
+            ><span class="comparison-label comparison-label-sim">Sim left eye</span>
+            <span class="comparison-divider" id="comparison-divider" aria-hidden="true"
+              ><span>↔</span></span
+            >
+          </div>
+          <button type="button" class="comparison-expand" data-show-comparison>
+            Enlarge left-eye views ↗
+          </button>
+        </div>
+        <div class="replay-loading" id="comparison-loading">
+          <div class="replay-loading-brand" aria-hidden="true">
+            <span class="replay-loading-emblem">
+              <span class="replay-loading-icon">
+                <img src="assets/engineai-logo-source.png" width="1280" height="424" alt="" />
+              </span>
+            </span>
+            <span>EngineAI AWKN-Mark<span class="brand-dot">.</span></span>
+          </div>
+          <div class="replay-loading-track">
+            <progress id="comparison-load-progress" max="1" value="0" aria-label="Replay loading progress"></progress>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="t800-replay-hint">
+        Drag to orbit · Click the scene, then scroll to zoom · Right-drag or Shift-drag to pan · Pinch to zoom · Home to reset
+      </p>
+      <p class="sr-only" id="comparison-hint">Drag the divider in the camera inset to compare real / simulation left-eye views; use ← → to adjust it.</p>
+      <div class="comparison-controls">
+        <button class="comparison-play" id="comparison-play" type="button" disabled>▶ Play</button>
+        <input
+          id="comparison-seek"
+          type="range"
+          min="0"
+          max="119.007911"
+          step="0.001"
+          value="0"
+          aria-label="Comparison replay progress"
+          disabled
+        />
+        <output id="comparison-time" for="comparison-seek">0:00.0</output>
+        <div class="comparison-tools">
+          <div class="comparison-view-switch" role="group" aria-label="Replay display mode">
+            <button type="button" data-comparison-view="replay" aria-pressed="true" aria-label="Free-view 3D">3D</button>
+            <button type="button" data-comparison-view="video" aria-pressed="false" aria-label="Left-eye comparison">2D</button>
+          </div>
+          <div class="replay-toolbar" role="group" aria-label="3D camera and display">
+            <details class="replay-menu replay-presets">
+              <summary>Camera <span id="replay-preset-label">3/4</span></summary>
+              <div>
+                <button type="button" data-replay-preset="quarter" aria-pressed="true">3/4</button>
+                <button type="button" data-replay-preset="front" aria-pressed="false">Front</button>
+                <button type="button" data-replay-preset="side" aria-pressed="false">Side</button>
+                <button type="button" data-replay-preset="top" aria-pressed="false">Top</button>
+              </div>
+            </details>
+            <details class="replay-menu replay-settings">
+              <summary>Display settings</summary>
+              <div>
+                <button type="button" id="t800-replay-follow" aria-pressed="true">Follow</button>
+                <button
+                  type="button"
+                  id="t800-replay-cutaway"
+                  aria-pressed="false"
+                  title="Remove foreground occlusion along the view center while preserving the floor, robot, and interactive objects"
+                >
+                  Cutaway
+                </button>
+                <button type="button" id="t800-replay-trail" aria-pressed="true">Executed trajectory</button>
+                <button type="button" id="t800-replay-cameras" aria-pressed="true">Left-eye views</button>
+              </div>
+            </details>
+          </div>
+          <details class="replay-menu replay-frames">
+            <summary>Frame step</summary>
+            <div>
+              <button id="comparison-prev" type="button" aria-label="Previous frame">‹ Previous frame</button>
+              <button id="comparison-next" type="button" aria-label="Next frame">Next frame ›</button>
+            </div>
+          </details>
+          <button type="button" id="t800-replay-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen interactive replay" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+        </div>
+      </div>
+      <p class="comparison-status" id="comparison-status" role="status"></p>
+      <video
+        id="comparison-video"
+        src="assets/t800-replay/factory2-both-placed-real-sim-sync.mp4?v=mark2"
+        preload="none"
+        muted
+        playsinline
+        hidden
+      ></video>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tasks-title" class="section tasks-section wrap" id="tasks">
+  <div class="title-row">
+    <div>
+      <h2 id="tasks-title">Task distribution</h2>
+    </div>
+  </div>
+  <div class="report-group"><figure class="report-figure motion-figure" id="report-action_types">
+  <figcaption>The 62 scored stages across 18 tasks fall into eight categories based on the meaning of each action. Numbers in parentheses indicate the stage count for each category.</figcaption>
+  <button type="button" class="source-image-button" data-diagram="action_types">
+    <span class="report-art" style="--art-ratio: calc(2190 / 745)">
+      <img src="assets/report/action_types.png" width="2190" height="745" loading="lazy" alt="Eight action families" />
+      
+    </span>
+  </button>
+</figure>
+</div>
+</section>
+
+<section aria-labelledby="pipeline-title" class="section pipeline-section wrap" id="pipeline">
+  <h2 id="pipeline-title">System framework</h2>
+  <div class="report-group"><figure class="report-figure motion-figure" id="report-teleoperation">
+  <figcaption>Operators teleoperated the T800 Pro using PICO headsets with live stereo video from the robot’s cameras, collecting 1,800 demonstration trajectories.</figcaption>
+  <button type="button" class="source-image-button" data-diagram="teleoperation">
+    <span class="report-art" style="--art-ratio: calc(2190 / 1271)">
+      <img src="assets/report/teleoperation.png" width="2190" height="1271" loading="lazy" alt="Teleop" />
+      
+    </span>
+  </button>
+</figure>
+
+<figure class="report-figure pipeline-figure" id="report-scene_assets">
+  <figcaption>Multi-view images and 3D Gaussian splatting (3DGS) reconstruct the static scene. Collision meshes and scoring regions share the same coordinate frame.</figcaption>
+  <button type="button" class="source-image-button" data-diagram="scene_assets">
+    <span class="report-art" style="--art-ratio: calc(2190 / 1350)">
+      <img src="assets/report/scene_assets.png" width="2190" height="1350" loading="lazy" alt="Scene reconstruction" />
+      <span class="asset-motion" aria-hidden="true">
+  <span class="capture-stack">
+    <img loading="lazy" alt="" src="assets/pipeline/r4-overhead.png" />
+    <img loading="lazy" alt="" src="assets/pipeline/r4-aisle.png" />
+    <img loading="lazy" alt="" src="assets/pipeline/r4-racks.png" />
+  </span>
+  <img data-part="reference" loading="lazy" alt="" src="assets/pipeline/r4-reference.png" />
+  <img data-part="detail" loading="lazy" alt="" src="assets/pipeline/r4-detail.png" />
+  <img data-part="mesh" loading="lazy" alt="" src="assets/pipeline/r4-mesh.png" />
+  <img data-part="real" loading="lazy" alt="" src="assets/pipeline/r4-real.png" />
+  <img data-part="sim" loading="lazy" alt="" src="assets/pipeline/r4-sim.png" />
+  <img data-part="collision" loading="lazy" alt="" src="assets/pipeline/r4-collision.png" />
+  <canvas data-flow-layer="reconstruct"></canvas>
+  <canvas data-flow-layer="refine"></canvas>
+  <canvas data-flow-layer="articulate"></canvas>
+  <canvas data-flow-layer="assemble"></canvas>
+</span>
+
+    </span>
+  </button>
+</figure>
+
+<figure class="report-figure pipeline-figure" id="report-closed_loop">
+  <figcaption>The policy selects an action based on observations from the simulated environment. The simulator executes the action and returns the next observation.</figcaption>
+  <button type="button" class="source-image-button" data-diagram="closed_loop">
+    <span class="report-art" style="--art-ratio: calc(2190 / 1522)">
+      <img src="assets/report/closed_loop.png" width="2190" height="1522" loading="lazy" alt="Policy evaluation" />
+      <svg class="loop-motion" viewBox="0 0 2190 1522" preserveAspectRatio="none" aria-hidden="true" fill="none">
+  <!-- Complete the printed feedback arc. All connections stay still. -->
+  <path d="M1208.53 785.14 A511.95 381.66 0 0 0 496.88 770.27"
+    stroke="#267283" stroke-width="9.5" stroke-linecap="round"/>
+  <defs>
+    <g id="loop-cube">
+      <path d="M0 -32 27 -17 0 -2 -27 -17Z" fill="#90d1d5"/>
+      <path d="M-29 -13 -3 2 -3 32 -29 17Z" fill="#c9edef"/>
+      <path d="M29 -13 3 2 3 32 29 17Z" fill="#62b0ba"/>
+    </g>
+    <path id="loop-sheet" d="M-37 0 0 -18 37 0 0 18Z" stroke="var(--orange)" stroke-width="4.6" stroke-linejoin="round"/>
+  </defs>
+
+  <g data-flow-layer="collect">
+    <g class="cue" style="--at: 0s; --span: 1.9s">
+      <rect class="wash" x="6" y="6" width="579" height="189" rx="16"/>
+      <path class="visor" d="M40 89H109V116H90L81 107H68L59 116H40Z" fill="#59b5bb" fill-opacity=".55"/>
+    </g>
+    <g class="cue commands" style="--at: 1.25s">
+      <rect class="wash" x="704" y="263" width="349" height="62" rx="12"/>
+      <rect class="wash" x="820" y="122" width="119" height="119" rx="60"/>
+    </g>
+    <g class="cue" style="--at: 2.53s">
+      <use href="#loop-cube" x="1310" y="182"/>
+      <rect class="wash" x="1212" y="263" width="196" height="62" rx="12"/>
+    </g>
+    <g class="cue" style="--at: 3.81s; --span: 2.1s">
+      <rect class="wash" x="1605" y="6" width="578" height="189" rx="16"/>
+      <rect x="1630" y="54" width="100" height="88" rx="10" fill="#d6e9ed"/>
+      <path d="M1655 131H1707L1721 119V86" stroke="#235b68" stroke-width="4.6" stroke-linecap="round"/>
+      <g class="snapshot" stroke="#235b68" stroke-width="4.6" stroke-linejoin="round">
+        <rect x="1640" y="70" width="65" height="47" rx="6" fill="white"/>
+        <path d="M1653 106L1667 91 1681 103 1691 96" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <g data-flow-layer="execute" class="commands">
+    <g class="cue" style="--at: 0s; --span: 1.65s">
+      <rect class="wash" x="6" y="235" width="579" height="187" rx="16"/>
+      <g transform="translate(74.5 328.5)">
+        <rect x="-46" y="-54" width="92" height="108" fill="#fde1ce"/>
+        <use class="lower-sheet" href="#loop-sheet" y="19" fill="white"/>
+        <use href="#loop-sheet" fill="#ffd9be"/>
+        <use class="upper-sheet" href="#loop-sheet" y="-19" fill="white"/>
+      </g>
+    </g>
+    <g class="cue" style="--at: 1.05s; --span: 1.6s">
+      <rect class="wash" x="176" y="780" width="163" height="61" rx="12"/>
+      <path d="M387 820 418 805 449 820 418 835Z" fill="#ffb378"/>
+    </g>
+    <g class="cue" style="--at: 2.17s; --span: 1.85s">
+      <rect class="wash" x="30" y="1207" width="307" height="62" rx="12"/>
+      <rect class="wash" x="355" y="1202" width="126" height="126" rx="63"/>
+    </g>
+    <g class="cue" style="--at: 3.57s; --span: 2.32s">
+      <path d="M807 932 Q795 905 820 897 Q842 896 838 923 L852 926 Q876 915 877 956
+        L885 1009 874 1022 870 1061 877 1129 Q855 1144 842 1124 L845 1156
+        Q835 1173 805 1161 L817 1145 817 1092 826 1000 797 979 784 1001
+        767 992 748 946 764 935 778 961 785 970 802 948 819 939Z"
+        stroke="white" stroke-width="5" stroke-linejoin="round" fill="var(--orange)" fill-opacity=".18"/>
+      <path d="M877 891 922 852 973 867 937 905Z" fill="#abe8e8" fill-opacity=".58"
+        stroke="white" stroke-width="3"/>
+    </g>
+  </g>
+
+  <g data-flow-layer="observe">
+    <g class="cue" style="--at: 0s">
+      <use href="#loop-cube" x="1267" y="838.5"/>
+      <rect class="wash" x="1190" y="693" width="248" height="61" rx="12"/>
+    </g>
+    <g class="cue" style="--at: 1.05s; --span: 2.4s">
+      <path class="viewfinder" d="M683 873H615V935 M1032 873H1100V935 M615 1119V1181H683 M1032 1181H1100V1119"
+        stroke="#235b68" stroke-width="6" stroke-linecap="square"/>
+    </g>
+    <g class="cue" style="--at: 2.83s">
+      <rect class="wash" x="650" y="578" width="384" height="60" rx="12"/>
+    </g>
+    <g class="cue" style="--at: 4.05s">
+      <rect class="wash" x="176" y="780" width="163" height="61" rx="12"/>
+      <path d="M387 820 418 805 449 820 418 835Z" fill="#8bcbd0"/>
+    </g>
+  </g>
+
+  <g data-flow-layer="score">
+    <g class="cue" style="--at: 0s; --span: 1.1s">
+      <rect class="wash" x="1722" y="687" width="345" height="60" rx="12"/>
+    </g>
+    <g class="checklist" transform="translate(1665 830)" fill="#edf6f8">
+      <rect class="pending" width="443" height="53" style="--at: .62s"/>
+      <rect class="pending" y="60" width="443" height="53" style="--at: 1.19s"/>
+      <rect class="pending" y="120" width="443" height="53" style="--at: 1.76s"/>
+      <rect class="pending" y="179" width="443" height="53" style="--at: 2.33s"/>
+    </g>
+    <g class="cue" style="--at: 2.97s; --span: 1.68s">
+      <rect class="wash" x="1607" y="1192" width="576" height="146" rx="16"/>
+      <rect x="1653" y="1234" width="49" height="63" fill="white"/>
+      <g stroke="#235b68" stroke-width="4" stroke-linecap="round">
+        <path class="entry" d="M1662 1247H1693" style="--at: 3.34s"/>
+        <path class="entry" d="M1662 1265H1693" style="--at: 3.51s"/>
+        <path class="entry" d="M1662 1284H1680" style="--at: 3.68s"/>
+      </g>
+    </g>
+    <g class="cue commands" style="--at: 4.2s; --span: 1.73s">
+      <rect class="wash" x="1605" y="235" width="578" height="187" rx="16"/>
+      <rect x="1649" y="288" width="60" height="67" fill="#fde1ce"/>
+      <g fill="var(--orange)">
+        <rect class="bar" x="1654.5" y="319" width="9" height="33" rx="4.5" style="--at: 4.45s"/>
+        <rect class="bar" x="1673" y="296" width="9" height="56" rx="4.5" style="--at: 4.58s"/>
+        <rect class="bar" x="1691.5" y="310" width="9" height="42" rx="4.5" style="--at: 4.71s"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+    </span>
+  </button>
+</figure>
+</div>
+</section>
+
+<section aria-labelledby="evidence-title" class="section evidence-section" id="real2sim">
+  <div class="wrap">
+    <div class="title-row">
+      <div>
+        <h2 id="evidence-title">Real2Sim</h2>
+      </div>
+    </div>
+    <div class="evidence-charts">
+      <div class="scatter-panel">
+        <div class="chart-heading">
+          <div>
+            <h3>Simulation vs. real-world success</h3>
+          </div>
+          <div aria-label="Filter scatter plot by policy" class="chart-filters" role="group">
+            <button aria-pressed="true" class="active" data-series="all">All</button>
+            <button aria-pressed="false" data-series="self">Awaken-HI</button>
+            <button aria-pressed="false" data-series="groot">GR00T N1.7</button>
+          </div>
+        </div>
+        <div class="scatter-chart" id="scatter-chart"></div>
+        <div class="chart-legend">
+          <span>
+            <i class="legend-square"> </i>
+            GR00T N1.7
+          </span>
+          <span>
+            <i class="legend-triangle"> </i>
+            Awaken-HI
+          </span>
+          <span>
+            <i class="legend-dash"> </i>
+            Ideal agreement y = x
+          </span>
+        </div>
+      </div>
+      <div class="metrics-panel">
+        <div aria-label="Comparison metric" class="metric-tabs" role="group">
+          <button aria-pressed="true" class="active" data-metric="real">Real-world success</button>
+          <button aria-pressed="false" data-metric="sim">Simulation success</button>
+          <button aria-pressed="false" data-metric="mae">Mean absolute error</button>
+        </div>
+        <div class="bar-chart" id="bar-chart" role="group" aria-describedby="real2sim-data-note"></div>
+        <div class="small-metrics">
+          <div>
+            <span class="micro">Pearson ↑</span>
+            <strong> 0.893 </strong>
+          </div>
+          <div>
+            <span class="micro">MMRV ↓</span>
+            <strong> 0.079 </strong>
+          </div>
+        </div>
+        <p class="data-note" id="real2sim-data-note">
+          7 evaluation groups · 14 paired observations<br />
+          Each model is averaged equally across seven groups. R4 (Load shelves) is split into G1–G4.
+        </p>
+      </div>
+    </div>
+    <details class="evidence-details">
+      <summary>Success rates by task and stage</summary>
+      <div class="evidence-scroll" tabindex="0" role="region" aria-label="Success rates by task and stage">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" scope="col">Tasks and stages</th>
+              <th colspan="2" scope="colgroup">Awaken-HI</th>
+              <th colspan="2" scope="colgroup">GR00T N1.7</th>
+            </tr>
+            <tr>
+              <th scope="col">Real-world success</th><th scope="col">Simulation success</th>
+              <th scope="col">Real-world success</th><th scope="col">Simulation success</th>
+            </tr>
+          </thead>
+          <tbody id="evidence-rows"></tbody>
+          <tfoot><tr id="evidence-means"><th scope="row">Mean</th></tr></tfoot>
+        </table>
+      </div>
+    </details>
+    <div aria-label="Real2Sim experimental pipeline" class="consistency-flow">
+      <div>
+        <strong> Pair tasks and policies </strong>
+      </div>
+      <span class="flow-chevron"> → </span>
+      <div>
+        <strong> Evaluate in simulation / reality </strong>
+      </div>
+      <span class="flow-chevron"> → </span>
+      <div>
+        <strong> Compare paired results </strong>
+      </div>
+      <span class="flow-chevron"> → </span>
+      <div>
+        <strong> Consistency validation </strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  aria-labelledby="leaderboard-title"
+  class="section leaderboard-section wrap"
+  id="leaderboard"
+>
+  <div class="title-row">
+    <h2 id="leaderboard-title">Leaderboard</h2>
+    <a class="button button-outline" href="eval.html?lang=en">Apply for Evaluation</a>
+  </div>
+  <iframe
+    class="leaderboard-frame"
+    id="leaderboard-frame"
+    loading="lazy"
+    sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+    src="leaderboard.html?v=9fc201d916f1"
+    title="AWKN-Mark Leaderboard"
+  >
+  </iframe>
+</section>
+
+    </main>
+    <footer class="site-footer wrap">
+  <a class="footer-brand" href="#">EngineAI AWKN-Mark<span class="text-orange">.</span></a>
+  <p>© 2026 EngineAI</p>
+  <div>
+    <a href="#"> Back to top ↑ </a>
+  </div>
+</footer>
+
+    <dialog class="media-dialog" id="media-dialog">
+      <button aria-label="Close media" class="dialog-close" autofocus>×</button>
+      <div id="media-content"></div>
+    </dialog>
+    <noscript>
+      <p class="noscript-note">
+        Enable JavaScript to play demos and enlarge figures.
+      </p>
+    </noscript>
+  </body>
+</html>

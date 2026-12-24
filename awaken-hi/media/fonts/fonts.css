@@ -1,0 +1,48 @@
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('poppins-light.woff2?v=9') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('poppins-regular.woff2?v=9') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('poppins-medium.woff2?v=9') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('poppins-semibold.woff2?v=9') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('poppins-bold.woff2?v=9') format('woff2');
+}
+
+@font-face {
+  font-family: 'OPPO Sans 4.0';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('oppo-sans-4-brand.woff2?v=10') format('woff2');
+  unicode-range: U+0370-03FF, U+2070-22FF, U+2700-27BF, U+3000-303F, U+3400-9FFF, U+FE30-FFEF;
+}

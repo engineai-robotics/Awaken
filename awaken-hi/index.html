@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#282828">
+  <meta name="description" content="EngineAI Awaken-HI is a vision-language-action model for humanoid loco-manipulation, pretrained on 50,000 hours of egocentric human demonstrations and post-trained on EngineAI T800 teleoperation data." data-zh-content="EngineAI Awaken-HI 是面向人形机器人移动操作的视觉–语言–动作模型，使用 50,000 小时的第一视角人类示范进行预训练，并使用众擎 T800 的遥操作数据进行后训练。">
+  <title data-zh="EngineAI Awaken-HI 技术报告">EngineAI Awaken-HI — Technical Report</title>
+  <link rel="stylesheet" href="media/fonts/fonts.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="design.css?v=19">
+  <link rel="icon" href="media/engineai-icon.png">
+</head>
+<body id="top" class="on-hero">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="sr-only skip-link" href="#hero" data-zh="跳转到正文">Skip to content</a>
+    <a class="logo" href="../">
+      <img src="media/engineai-icon.png" alt="" width="37" height="37" decoding="async">
+      <span>EngineAI Awaken</span>
+    </a>
+    <a class="btn language-switch" href="?lang=en" hreflang="en" lang="en">English</a>
+  </header>
+
+  <section class="hero" id="hero" tabindex="-1" aria-label="EngineAI Awaken-HI">
+    <div class="hero-inner">
+      <h1>
+        <span class="hero-name">EngineAI Awaken-HI</span>
+        <span class="hero-line" data-zh="人类经验">Human experience.</span>
+        <span class="hero-line hero-line-strong" data-zh="人形智能">Humanoid intelligence.</span>
+      </h1>
+      <p class="hero-deck" data-zh="利用人类全身活动经验扩展人形机器人智能">Scaling Humanoid Intelligence with Whole-Body Human Experience</p>
+    <nav class="hero-links" aria-label="Resources" data-zh-aria-label="资源">
+      <a class="hero-chip" href="media/awaken-hi-paper.pdf" target="_blank" rel="noopener noreferrer">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="#B31B1B"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+        <span data-zh="论文">Paper</span>
+      </a>
+      <a class="hero-chip" href="https://github.com/engineai-robotics/Awaken-HI" target="_blank" rel="noopener noreferrer">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.56 9.56 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <span data-zh="代码">Code</span>
+      </a>
+      <a class="hero-chip" href="https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human" target="_blank" rel="noopener noreferrer">
+        <svg width="24" height="24" viewBox="0 0 95 88" aria-hidden="true" fill="none">
+          <path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z" />
+          <path
+          	fill="#FF9D0B"
+          	d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z"
+          />
+          <path
+          	fill="#3A3B45"
+          	d="M58.5 32.3c1.28.44 1.78 3.06 3.07 2.38a5 5 0 1 0-6.76-2.07c.61 1.15 2.55-.72 3.7-.32ZM34.95 32.3c-1.28.44-1.79 3.06-3.07 2.38a5 5 0 1 1 6.76-2.07c-.61 1.15-2.56-.72-3.7-.32Z"
+          />
+          <path
+          	fill="#FF323D"
+          	d="M46.96 56.29c9.83 0 13-8.76 13-13.26 0-2.34-1.57-1.6-4.09-.36-2.33 1.15-5.46 2.74-8.9 2.74-7.19 0-13-6.88-13-2.38s3.16 13.26 13 13.26Z"
+          />
+          <path
+          	fill="#3A3B45"
+          	fill-rule="evenodd"
+          	d="M39.43 54a8.7 8.7 0 0 1 5.3-4.49c.4-.12.81.57 1.24 1.28.4.68.82 1.37 1.24 1.37.45 0 .9-.68 1.33-1.35.45-.7.89-1.38 1.32-1.25a8.61 8.61 0 0 1 5 4.17c3.73-2.94 5.1-7.74 5.1-10.7 0-2.34-1.57-1.6-4.09-.36l-.14.07c-2.31 1.15-5.39 2.67-8.77 2.67s-6.45-1.52-8.77-2.67c-2.6-1.29-4.23-2.1-4.23.29 0 3.05 1.46 8.06 5.47 10.97Z"
+          	clip-rule="evenodd"
+          />
+          <path
+          	fill="#FF9D0B"
+          	d="M70.71 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM24.21 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM17.52 48c-1.62 0-3.06.66-4.07 1.87a5.97 5.97 0 0 0-1.33 3.76 7.1 7.1 0 0 0-1.94-.3c-1.55 0-2.95.59-3.94 1.66a5.8 5.8 0 0 0-.8 7 5.3 5.3 0 0 0-1.79 2.82c-.24.9-.48 2.8.8 4.74a5.22 5.22 0 0 0-.37 5.02c1.02 2.32 3.57 4.14 8.52 6.1 3.07 1.22 5.89 2 5.91 2.01a44.33 44.33 0 0 0 10.93 1.6c5.86 0 10.05-1.8 12.46-5.34 3.88-5.69 3.33-10.9-1.7-15.92-2.77-2.78-4.62-6.87-5-7.77-.78-2.66-2.84-5.62-6.25-5.62a5.7 5.7 0 0 0-4.6 2.46c-1-1.26-1.98-2.25-2.86-2.82A7.4 7.4 0 0 0 17.52 48Zm0 4c.51 0 1.14.22 1.82.65 2.14 1.36 6.25 8.43 7.76 11.18.5.92 1.37 1.31 2.14 1.31 1.55 0 2.75-1.53.15-3.48-3.92-2.93-2.55-7.72-.68-8.01.08-.02.17-.02.24-.02 1.7 0 2.45 2.93 2.45 2.93s2.2 5.52 5.98 9.3c3.77 3.77 3.97 6.8 1.22 10.83-1.88 2.75-5.47 3.58-9.16 3.58-3.81 0-7.73-.9-9.92-1.46-.11-.03-13.45-3.8-11.76-7 .28-.54.75-.76 1.34-.76 2.38 0 6.7 3.54 8.57 3.54.41 0 .7-.17.83-.6.79-2.85-12.06-4.05-10.98-8.17.2-.73.71-1.02 1.44-1.02 3.14 0 10.2 5.53 11.68 5.53.11 0 .2-.03.24-.1.74-1.2.33-2.04-4.9-5.2-5.21-3.16-8.88-5.06-6.8-7.33.24-.26.58-.38 1-.38 3.17 0 10.66 6.82 10.66 6.82s2.02 2.1 3.25 2.1c.28 0 .52-.1.68-.38.86-1.46-8.06-8.22-8.56-11.01-.34-1.9.24-2.85 1.31-2.85Z"
+          />
+          <path
+          	fill="#FFD21E"
+          	d="M38.6 76.69c2.75-4.04 2.55-7.07-1.22-10.84-3.78-3.77-5.98-9.3-5.98-9.3s-.82-3.2-2.69-2.9c-1.87.3-3.24 5.08.68 8.01 3.91 2.93-.78 4.92-2.29 2.17-1.5-2.75-5.62-9.82-7.76-11.18-2.13-1.35-3.63-.6-3.13 2.2.5 2.79 9.43 9.55 8.56 11-.87 1.47-3.93-1.71-3.93-1.71s-9.57-8.71-11.66-6.44c-2.08 2.27 1.59 4.17 6.8 7.33 5.23 3.16 5.64 4 4.9 5.2-.75 1.2-12.28-8.53-13.36-4.4-1.08 4.11 11.77 5.3 10.98 8.15-.8 2.85-9.06-5.38-10.74-2.18-1.7 3.21 11.65 6.98 11.76 7.01 4.3 1.12 15.25 3.49 19.08-2.12Z"
+          />
+          <path
+          	fill="#FF9D0B"
+          	d="M77.4 48c1.62 0 3.07.66 4.07 1.87a5.97 5.97 0 0 1 1.33 3.76 7.1 7.1 0 0 1 1.95-.3c1.55 0 2.95.59 3.94 1.66a5.8 5.8 0 0 1 .8 7 5.3 5.3 0 0 1 1.78 2.82c.24.9.48 2.8-.8 4.74a5.22 5.22 0 0 1 .37 5.02c-1.02 2.32-3.57 4.14-8.51 6.1-3.08 1.22-5.9 2-5.92 2.01a44.33 44.33 0 0 1-10.93 1.6c-5.86 0-10.05-1.8-12.46-5.34-3.88-5.69-3.33-10.9 1.7-15.92 2.78-2.78 4.63-6.87 5.01-7.77.78-2.66 2.83-5.62 6.24-5.62a5.7 5.7 0 0 1 4.6 2.46c1-1.26 1.98-2.25 2.87-2.82A7.4 7.4 0 0 1 77.4 48Zm0 4c-.51 0-1.13.22-1.82.65-2.13 1.36-6.25 8.43-7.76 11.18a2.43 2.43 0 0 1-2.14 1.31c-1.54 0-2.75-1.53-.14-3.48 3.91-2.93 2.54-7.72.67-8.01a1.54 1.54 0 0 0-.24-.02c-1.7 0-2.45 2.93-2.45 2.93s-2.2 5.52-5.97 9.3c-3.78 3.77-3.98 6.8-1.22 10.83 1.87 2.75 5.47 3.58 9.15 3.58 3.82 0 7.73-.9 9.93-1.46.1-.03 13.45-3.8 11.76-7-.29-.54-.75-.76-1.34-.76-2.38 0-6.71 3.54-8.57 3.54-.42 0-.71-.17-.83-.6-.8-2.85 12.05-4.05 10.97-8.17-.19-.73-.7-1.02-1.44-1.02-3.14 0-10.2 5.53-11.68 5.53-.1 0-.19-.03-.23-.1-.74-1.2-.34-2.04 4.88-5.2 5.23-3.16 8.9-5.06 6.8-7.33-.23-.26-.57-.38-.98-.38-3.18 0-10.67 6.82-10.67 6.82s-2.02 2.1-3.24 2.1a.74.74 0 0 1-.68-.38c-.87-1.46 8.05-8.22 8.55-11.01.34-1.9-.24-2.85-1.31-2.85Z"
+          />
+          <path
+          	fill="#FFD21E"
+          	d="M56.33 76.69c-2.75-4.04-2.56-7.07 1.22-10.84 3.77-3.77 5.97-9.3 5.97-9.3s.82-3.2 2.7-2.9c1.86.3 3.23 5.08-.68 8.01-3.92 2.93.78 4.92 2.28 2.17 1.51-2.75 5.63-9.82 7.76-11.18 2.13-1.35 3.64-.6 3.13 2.2-.5 2.79-9.42 9.55-8.55 11 .86 1.47 3.92-1.71 3.92-1.71s9.58-8.71 11.66-6.44c2.08 2.27-1.58 4.17-6.8 7.33-5.23 3.16-5.63 4-4.9 5.2.75 1.2 12.28-8.53 13.36-4.4 1.08 4.11-11.76 5.3-10.97 8.15.8 2.85 9.05-5.38 10.74-2.18 1.69 3.21-11.65 6.98-11.76 7.01-4.31 1.12-15.26 3.49-19.08-2.12Z"
+          />
+        </svg>
+        <span data-zh="数据">Data</span>
+      </a>
+    </nav>
+    </div>
+    <a class="scroll-cue" href="#rollout" data-zh="向下滚动">Scroll down</a>
+  </section>
+
+  <section class="rollout" id="rollout" data-clip="household" aria-label="Rollouts" data-zh-aria-label="执行演示">
+    <div class="rollout-inner">
+      <h2 data-zh="执行演示">Real-robot demos</h2>
+      <div class="rollout-layout">
+        <div class="rollout-player">
+          <div class="rollout-stage is-intro">
+            <video id="rollout-video" data-trim-start="0.9009" webkit-playsinline poster="media/household-cover.webp" data-poster="media/household-cover.webp" muted loop playsinline preload="none" data-src="media/rollouts-1117/household-1-trimmed.mp4?v=2"></video>
+            <div class="rollout-inset" id="rollout-inset">
+              <video id="rollout-inset-video" poster="media/rollouts-1117/household-2-aligned-trimmed-poster.webp?v=1" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+              <span id="rollout-inset-label" data-zh="另一视角">Alternate view</span>
+            </div>
+            <aside class="rollout-instructions" aria-label="Current instruction" data-zh-aria-label="当前指令">
+              <div class="rollout-subtitle">
+                <p id="rollout-instruction-text" lang="en" data-zh-lang="zh-CN" aria-live="polite" data-zh="走到桌前，举起双手。">Walk to the table and raise both hands.</p>
+              </div>
+            </aside>
+            <div class="rollout-intro" aria-hidden="true"><span><b id="rollout-scene" data-zh="家居整理">Household tidying</b><small data-zh="T800 真机演示">T800 real-robot demo</small></span></div>
+            <button class="rollout-play" type="button" aria-label="Play" data-zh-aria-label="播放">
+              <img src="media/demo-play.svg" alt="" width="78" height="78">
+            </button>
+            <div class="rollout-speed" role="group" aria-label="Playback speed" data-zh-aria-label="播放速度">
+              <button type="button" data-rate="0.5">0.5</button>
+              <button type="button" data-rate="1" aria-pressed="true">1</button>
+              <button type="button" data-rate="1.5">1.5</button>
+              <button type="button" data-rate="2">2</button>
+            </div>
+          </div>
+          <div class="rollout-seek">
+            <span id="rollout-elapsed">0:00</span>
+            <input id="rollout-range" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="Playback position" data-zh-aria-label="播放进度">
+            <span id="rollout-duration">0:00</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="rollout-picks" role="group" aria-label="Rollouts" data-zh-aria-label="执行演示">
+        <button type="button" class="is-on" aria-pressed="true" data-clip="household" data-trim-start="0.9009" data-chapters="true" data-src="media/rollouts-1117/household-1-trimmed.mp4?v=2" data-poster="media/household-cover.webp" data-inset-src="media/rollouts-1117/household-2-aligned-trimmed.mp4?v=1" data-inset-poster="media/rollouts-1117/household-2-aligned-trimmed-poster.webp?v=1" data-inset-label="Alternate view" data-inset-label-zh="另一视角" data-cap="Household tidying · continuous rollout" data-cap-zh="家居整理 · 连续执行">
+          <img src="media/household-cover.webp" alt="" decoding="async" loading="lazy">
+          <span data-zh="家居整理">Household tidying</span>
+        </button>
+        <button type="button" aria-pressed="false" data-clip="factory" data-trim-start="0.9009" data-src="media/rollouts-1117/factory-side-2-trimmed.mp4?v=2" data-poster="media/rollouts-1117/factory-side-2-trimmed-poster.webp?v=1" data-cap="Industrial stocking · continuous rollout, side view" data-cap-zh="工业上架 · 连续执行（侧视角）">
+          <img src="media/rollouts-1117/factory-side-2-trimmed-poster.webp?v=1" alt="" decoding="async" loading="lazy">
+          <span data-zh="工业上架">Industrial stocking</span>
+        </button>
+      </div>
+      <div class="rollout-arrows" role="group" aria-label="Switch demonstration" data-zh-aria-label="切换演示">
+        <button type="button" data-step="-1" aria-label="Previous demonstration" data-zh-aria-label="上一段演示"><img src="media/demo-previous.svg" width="46" height="46" alt=""></button>
+        <button type="button" data-step="1" aria-label="Next demonstration" data-zh-aria-label="下一段演示"><img src="media/demo-next.svg?v=2" width="46" height="46" alt=""></button>
+      </div>
+      <p class="rollout-cap sr-only" data-zh="家居整理 · 连续执行">Household tidying · continuous rollout</p>
+    </div>
+  </section>
+
+  <div class="shell">
+  <nav class="toc" id="toc" aria-label="On this page" data-zh-aria-label="本页目录">
+    <ol>
+      <li><a href="#highlight" aria-current="location" data-zh="研究亮点">Highlights</a></li>
+      <li><a href="#model" data-zh="模型">Model</a></li>
+      <li><a href="#data" data-zh="预训练数据">Pretraining data</a></li>
+      <li><a href="#scaling" data-zh="规模效应">Scaling</a></li>
+      <li><a href="#results" data-zh="真机评测">Real-world evaluation</a></li>
+      <li><a href="#conclusion" data-zh="结论">Conclusion</a></li>
+      <li><a href="#cite" data-zh="引用">Citation</a></li>
+    </ol>
+  </nav>
+  <main class="page">
+    <section class="sec" id="highlight">
+      <h2 data-zh="研究亮点">Highlights</h2>
+      <figure class="wide highlight-figure" data-localized-fallback>
+        <a class="highlight-frame" href="media/highlight-teaser.svg?v=1" data-zh-href="media/highlight-teaser-zh.svg?v=2"
+           target="_blank" rel="noopener" aria-label="Open the full-size highlights figure in a new tab" data-zh-aria-label="在新标签页查看研究亮点大图">
+          <picture>
+            <source media="(max-width: 760px)" srcset="media/highlight-teaser.svg?v=1#compact" data-zh-srcset="media/highlight-teaser-zh.svg?v=2#compact">
+            <img src="media/highlight-teaser.svg?v=1" data-zh-src="media/highlight-teaser-zh.svg?v=2" width="2320" height="1090" alt="EngineAI Awaken-HI learns from 50,000 hours of human motion in EngineAI Awaken-Human. After T800 post-training, the policy achieves 93.75% mean success across eight real-robot tasks." data-zh-alt="EngineAI Awaken-HI 先用 Awaken-Human 的 50,000 小时人体运动数据进行预训练，再用 T800 的机器人数据进行后训练。模型在八项真机任务中的平均成功率为 93.75%，在新指令组合中的平均成功率为 90%，对未见物体的平均完成率为 40%。" loading="lazy" decoding="async">
+          </picture>
+        </a>
+      </figure>
+      <ul class="intro-points">
+        <li data-zh="&lt;strong&gt;EngineAI Awaken-HI&lt;/strong&gt; 通过共享动作专家，同时预测人体运动和重定向后的机器人动作。"><strong>EngineAI Awaken-HI</strong> uses a shared action expert to predict human motion and robot actions together.</li>
+        <li data-zh="&lt;strong&gt;EngineAI Awaken-Human&lt;/strong&gt; 将 50,000 小时第一视角双目视频与人体全身动作同步，覆盖 100 多项技能。"><strong>EngineAI Awaken-Human</strong> pairs 50,000 hours of first-person stereo video with full-body motion across more than 100 skills.</li>
+        <li data-zh="随着人类预训练数据增加，动作预测误差&lt;strong&gt;按幂律下降&lt;/strong&gt;，真机任务成功率随之提高。机器人还能把熟悉的物体放到新位置，并操作后训练时未见过的物体。">As human pretraining data grows, action prediction error <strong>follows a power law</strong> and real-robot success rises. The policy handles new object–destination pairings and objects unseen during robot post-training.</li>
+      </ul>
+    </section>
+
+    <article>
+      <hr>
+
+      <section class="sec" id="model">
+        <h2 data-zh="模型">Model</h2>
+        <p data-zh="EngineAI Awaken-HI 使用共享动作专家，使原始人体运动能够直接用于训练预测 T800 动作的网络。在预训练阶段，三个分支通过流匹配分别学习预测人体全身运动与手部运动、重定向后的 T800 动作，以及相机坐标系下的腕部位姿。这三个分支共享一个状态编码器和一个扩散 Transformer，后者通过交叉注意力读取 Qwen3-VL 提取的图像与指令特征。在真机运行时，T800 动作分支根据头部相机的 RGB 图像和机器人状态，生成一系列 40 维全身控制目标，供底层控制器使用。">EngineAI Awaken-HI uses a shared action expert so that original human motion directly trains the network that predicts T800 actions. During pretraining, three branches learn to predict human body and hand motion, retargeted T800 actions, and camera-frame wrist poses using flow matching. They share a state encoder and a diffusion transformer that cross-attends to the image and instruction features from Qwen3-VL. On the robot, the T800 action branch uses the head-camera RGB image and robot state to generate a sequence of 40-dimensional whole-body targets for the low-level controller.</p>
+        <figure class="wide architecture-figure">
+          <div class="model-architecture" id="model-frame" data-localized-fallback>
+            <div class="ma-scroll" tabindex="0" role="region" aria-label="Animated model architecture; scroll horizontally on small screens" data-zh-aria-label="模型架构动画，可在窄屏上横向滚动查看">
+              <div class="ma-canvas">
+                <img class="ma-svg" src="media/architecture/method-towel.svg?v=3" data-zh-src="media/architecture/method-towel-zh.svg?v=3" width="866" height="358" alt="EngineAI Awaken-HI architecture with ego pretraining on a towel-folding example and robot fine-tuning on a cart-picking example." data-zh-alt="EngineAI Awaken-HI 的模型架构。第一视角预训练以折叠毛巾为例，机器人微调以从推车上抓取物品为例。" loading="lazy" decoding="async">
+                <div class="ma-video-layer"></div>
+              </div>
+            </div>
+            <p class="ma-scroll-hint" data-zh="横向滚动查看 →">Scroll to explore →</p>
+          </div>
+          <figcaption data-zh="EngineAI Awaken-HI 的两阶段训练。在 EngineAI Awaken-Human 上进行预训练时（左），同时对当前与未来的场景深度及当前子任务描述施加监督。在 T800 遥操作数据上进行微调时（右），仅使用机器人动作损失来更新 Qwen3-VL、共享动作专家和 T800 动作分支。">Two-stage training of EngineAI Awaken-HI. Pretraining on EngineAI Awaken-Human (left) also supervises current and future scene depth and a description of the current subtask. Fine-tuning on T800 teleoperation data (right) updates Qwen3-VL, the shared action expert, and the T800 action branch using only the robot action loss.</figcaption>
+        </figure>
+      </section>
+
+      <hr>
+
+      <section class="sec" id="data">
+        <h2 data-zh="预训练数据">Pretraining data</h2>
+        <p data-zh="EngineAI Awaken-Human 将 50,000 小时的第一视角视频与同步采集的人体全身运动配对。整理后的数据集覆盖 100 多项技能，包含 1,702 万段轨迹、54.1 亿帧姿态数据和 1,118 万条有效语言指令。采集使用一台 PICO 头显和五个穿戴式追踪器，记录参与者根据不同场景调整行走、站立和抓取方式的示范。标注流程从视频中恢复三维手部运动，并补充子任务描述和由双目图像估计的深度。">EngineAI Awaken-Human pairs 50,000 hours of egocentric video with synchronized whole-body human motion. The curated dataset spans more than 100 skills and contains 17.02 million episodes, 5.41 billion pose frames, and 11.18 million valid language instructions. A PICO headset and five body-worn trackers record demonstrations as participants adapt how they walk, stand, and grasp to each setting. The annotation pipeline recovers 3D hand motion from video and adds subtask descriptions and stereo-derived depth.</p>
+        <figure class="wide">
+          <div class="frame mosaic-frame">
+            <video id="ego-mosaic" poster="media/t800-retarget-preview-zh-poster.webp?v=1" data-poster="media/t800-retarget-preview-zh-poster.webp?v=1" data-poster-zh="media/t800-retarget-preview-zh-poster.webp?v=1" data-poster-en="media/t800-retarget-preview-poster.webp?v=2" data-src-zh="media/t800-retarget-preview-zh.mp4?v=1" data-src-en="media/t800-retarget-preview.mp4?v=2" muted loop playsinline preload="none" src="media/t800-retarget-preview-zh.mp4?v=1"></video>
+            <button class="mosaic-play" type="button" aria-label="Play training data video" data-zh-aria-label="播放训练数据视频"><img src="media/mosaic-play.svg" width="91" height="91" alt=""></button>
+          </div>
+          <figcaption data-zh="EngineAI Awaken-Human 的示例将第一视角视频与重定向到 T800 的全身运动配对，用于动作监督。">EngineAI Awaken-Human examples pair first-person footage with whole-body motion retargeted to T800 for action supervision.</figcaption>
+        </figure>
+      </section>
+
+      <hr>
+
+      <section class="sec" id="scaling">
+        <h2 data-zh="扩大人类经验数据规模">Scaling human experience</h2>
+        <p data-zh="我们在同一个 100 小时的留出集上，对四个相互嵌套的预训练子集（5,000、12,500、25,000 和 50,000 小时）进行评估。拟合规模关系时，我们比较训练轮数相同的检查点。从最小子集扩展到完整语料时，归一化 T800 动作的推理均方误差下降约 11%，验证集上的流匹配损失下降 18.8%。两项指标与人类预训练数据量之间的关系均符合经验幂律。">We evaluate four nested pretraining subsets (5k, 12.5k, 25k, and 50k hours) on the same 100-hour held-out set. The scaling fits compare checkpoints at equivalent epochs. From the smallest subset to the full corpus, inference MSE on normalized T800 actions falls by about 11%, and validation flow-matching loss falls by 18.8%. Both metrics follow empirical power-law scaling with the amount of human pretraining data.</p>
+        <figure class="wide" id="scale-figure">
+          <div class="scaling-design" role="group" aria-label="扩大人类经验数据规模的四项评估">
+            <img src="media/scaling-mse.webp" width="495" height="284" loading="lazy" alt="推理均方误差随训练步数和数据占比的变化">
+            <img src="media/scaling-loss.webp" width="496" height="284" loading="lazy" alt="验证损失随训练步数和数据占比的变化">
+            <img src="media/scaling-heldout.webp" width="495" height="284" loading="lazy" alt="更多预训练数据使留出集上的推理均方误差和验证损失降低">
+            <img src="media/scaling-success.webp" width="496" height="284" loading="lazy" alt="三项家居任务的平均真机成功率从 56.7% 提升到 90.0%">
+          </div>
+          <div class="scale-controls">
+            <button class="scale-replay" id="scale-replay" type="button" hidden>↻ <span data-zh="重播">Replay</span></button>
+          </div>
+          <div class="scale-frame" id="scale-frame">
+            <picture id="scale-still">
+              <img src="media/data-scaling-fig6-mobile.svg?v=4" data-zh-src="media/data-scaling-fig6-mobile-zh.svg?v=3" alt="Inference MSE, validation loss, held-out scaling, and real-robot success rates at 10%, 25%, 50%, and 100% of the pretraining data." data-zh-alt="使用 10%、25%、50% 和 100% 的预训练数据时的推理均方误差、验证损失、留出集上的规模效应和真机成功率。" decoding="async" loading="lazy">
+            </picture>
+          </div>
+          <figcaption class="scaling-summary" data-zh="对于每种数据规模，机器人后训练均从推理均方误差最低的检查点开始。&lt;span&gt;在机器人数据保持不变的情况下，三项家居任务的平均成功率由 &lt;b&gt;56.7%&lt;/b&gt; 提升至 &lt;strong&gt;90.0%&lt;/strong&gt;。&lt;/span&gt;">At each scale, robot post-training starts from the checkpoint with the lowest inference MSE.<span>With fixed robot data, mean success on three household tasks rises from <b>56.7%</b> to <strong>90.0%</strong>.</span></figcaption>
+        </figure>
+      </section>
+
+      <hr>
+
+      <section class="sec" id="results">
+        <h2 data-zh="真机评测">Real-world evaluation</h2>
+        <p data-zh="在 T800 的八项独立任务中，EngineAI Awaken-HI 的平均成功率为 93.75%，高于 π₀.₅ 和 GR00T N1.7。每种方法都使用相同的 150 小时遥操作数据对一个多任务策略进行后训练，并在一致的初始配置下对每项任务进行十次试验。对于长程任务，机器人须在不重置的情况下按顺序完成所有阶段，方可判定为成功。">EngineAI Awaken-HI averages 93.75% success across eight individual T800 tasks, ahead of π₀.₅ and GR00T N1.7. Each method post-trains one multitask policy on the same 150 hours of teleoperation data and runs ten trials per task from matched starting configurations. Long-horizon trials succeed when the robot completes every stage in order without resets.</p>
+        <div class="task-keys" id="task-keys">
+          <div class="pills" id="pills" role="tablist" aria-label="Evaluation tasks" data-zh-aria-label="评测任务">
+            <button type="button" role="tab" id="task-tab-t2" aria-controls="task-panel" aria-selected="true" data-task="t2" data-zh="黑色物料抓取">Black Material Picking</button>
+            <button type="button" role="tab" id="task-tab-t3" aria-controls="task-panel" aria-selected="false" data-task="t3" data-zh="黑色物料上架">Black Material Shelf Stocking</button>
+            <button type="button" role="tab" id="task-tab-t4" aria-controls="task-panel" aria-selected="false" data-task="t4" data-zh="白色物料抓取">White Material Picking</button>
+            <button type="button" role="tab" id="task-tab-t5" aria-controls="task-panel" aria-selected="false" data-task="t5" data-zh="白色物料上架">White Material Shelf Stocking</button>
+            <button type="button" role="tab" id="task-tab-t6" aria-controls="task-panel" aria-selected="false" data-task="t6" data-zh="双手物品收纳">Bimanual Object Storage</button>
+            <button type="button" role="tab" id="task-tab-t7" aria-controls="task-panel" aria-selected="false" data-task="t7" data-zh="衣物悬挂">Garment Hanging</button>
+            <button type="button" role="tab" id="task-tab-t8" aria-controls="task-panel" aria-selected="false" data-task="t8" data-zh="洗衣篮搬移">Laundry Basket Relocation</button>
+          </div>
+          <div class="story-list" id="story-list"></div>
+        </div>
+        <div class="benches wide">
+          <article class="bench" data-tasks="t2 t3 t4 t5">
+            <h3 id="bench-industrial-title" data-zh="工业上架任务">Industrial stocking task</h3>
+            <p data-zh="机器人从推车上抓取黑色物料并放到中层货架上，随后抓取白色物料并放到上层货架上。">The robot picks black material from the cart and stocks the middle shelf, then picks white material and stocks the upper shelf.</p>
+            <div class="bench-chart" id="bench-industrial" role="group" aria-labelledby="bench-industrial-title">
+              <div class="bench-ylab" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+              <div class="bench-plot">
+                <div class="bench-scores" aria-hidden="true">
+                  <span><i class="sw pi"></i><b>π₀.₅ 10%</b></span>
+                  <span><i class="sw gr"></i><b>GR00T N1.7 30%</b></span>
+                  <span><i class="sw hi"></i><b>EngineAI Awaken-HI 90%</b></span>
+                </div>
+                <button type="button" class="bench-bar" data-model="pi" style="--bar:var(--pi); --h:10%" data-score="10%" aria-label="π₀.₅ 10%"><span class="bench-track"><i></i></span><small>π₀.₅</small></button>
+                <button type="button" class="bench-bar" data-model="gr" style="--bar:var(--gr); --h:30%" data-score="30%" aria-label="GR00T N1.7 30%"><span class="bench-track"><i></i></span><small>GR00T N1.7</small></button>
+                <button type="button" class="bench-bar" data-model="hi" style="--bar:var(--hi); --h:90%" data-score="90%" aria-label="EngineAI Awaken-HI 90%"><span class="bench-track"><i></i></span><small>EngineAI Awaken-HI</small></button>
+              </div>
+            </div>
+          </article>
+          <article class="bench" data-tasks="t6 t7 t8">
+            <h3 id="bench-household-title" data-zh="家居整理任务">Household tidying task</h3>
+            <p data-zh="机器人将杯子与玩具车分别放入不同的收纳筐，挂起一件衣物，随后将洗衣篮搬出衣柜。">The robot sorts a cup and toy car into separate bins, hangs a garment, then moves a basket out of the wardrobe.</p>
+            <div class="bench-chart" id="bench-household" role="group" aria-labelledby="bench-household-title">
+              <div class="bench-ylab" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+              <div class="bench-plot">
+                <div class="bench-scores" aria-hidden="true">
+                  <span><i class="sw pi"></i><b>π₀.₅ 20%</b></span>
+                  <span><i class="sw gr"></i><b>GR00T N1.7 10%</b></span>
+                  <span><i class="sw hi"></i><b>EngineAI Awaken-HI 80%</b></span>
+                </div>
+                <button type="button" class="bench-bar" data-model="pi" style="--bar:var(--pi); --h:20%" data-score="20%" aria-label="π₀.₅ 20%"><span class="bench-track"><i></i></span><small>π₀.₅</small></button>
+                <button type="button" class="bench-bar" data-model="gr" style="--bar:var(--gr); --h:10%" data-score="10%" aria-label="GR00T N1.7 10%"><span class="bench-track"><i></i></span><small>GR00T N1.7</small></button>
+                <button type="button" class="bench-bar" data-model="hi" style="--bar:var(--hi); --h:80%" data-score="80%" aria-label="EngineAI Awaken-HI 80%"><span class="bench-track"><i></i></span><small>EngineAI Awaken-HI</small></button>
+              </div>
+            </div>
+          </article>
+          <article class="bench bench-detail" id="task-panel" role="tabpanel" aria-labelledby="task-tab-t2">
+            <h3 id="bench-task-title" data-zh="黑色物料抓取">Black Material Picking</h3>
+            <div class="bench-chart" id="bench-task" role="group" aria-labelledby="bench-task-title">
+              <div class="bench-ylab" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+              <div class="bench-plot">
+                <div class="bench-scores" aria-hidden="true">
+                  <span><i class="sw pi"></i><b>π₀.₅ 60%</b></span>
+                  <span><i class="sw gr"></i><b>GR00T N1.7 40%</b></span>
+                  <span><i class="sw hi"></i><b>EngineAI Awaken-HI 100%</b></span>
+                </div>
+                <button type="button" class="bench-bar" data-model="pi" style="--bar:var(--pi); --h:60%" data-score="60%" aria-label="π₀.₅ 60%"><span class="bench-track"><i></i></span><small>π₀.₅</small></button>
+                <button type="button" class="bench-bar" data-model="gr" style="--bar:var(--gr); --h:40%" data-score="40%" aria-label="GR00T N1.7 40%"><span class="bench-track"><i></i></span><small>GR00T N1.7</small></button>
+                <button type="button" class="bench-bar" data-model="hi" style="--bar:var(--hi); --h:100%" data-score="100%" aria-label="EngineAI Awaken-HI 100%"><span class="bench-track"><i></i></span><small>EngineAI Awaken-HI</small></button>
+              </div>
+            </div>
+          </article>
+          <article class="bench" id="ood">
+            <h3>
+              <button type="button" id="ood-toggle" aria-expanded="false" aria-controls="ood-details" data-zh="分布外任务均值">OOD task average</button>
+            </h3>
+            <div class="bench-chart" id="bench-ood" role="group" aria-labelledby="ood-toggle" aria-describedby="ood-method">
+              <div class="bench-plot">
+                <div class="bench-bar" data-model="pi" style="--bar:var(--pi)"><span class="bench-track"><i></i></span><small>π₀.₅</small></div>
+                <div class="bench-bar" data-model="gr" style="--bar:var(--gr)"><span class="bench-track"><i></i></span><small>GR00T N1.7</small></div>
+                <div class="bench-bar" data-model="hi" style="--bar:var(--hi)"><span class="bench-track"><i></i></span><small>EngineAI Awaken-HI</small></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="ood" id="ood-details" aria-labelledby="ood-toggle" hidden>
+          <p>
+            <span id="ood-method" data-zh="分布外任务均值是四项新指令任务成功率和两项未见物体完成率的等权平均。三种模型均沿用原有的 T800 策略，未做额外训练。">The out-of-distribution average gives equal weight to four task success rates and two object completion rates. Each model used its original T800 policy without further training.</span>
+            <a href="media/awaken-hi-paper.pdf#page=12" target="_blank" rel="noopener" data-zh="论文表 3">Table 3 in the paper</a>
+          </p>
+
+          <div class="ood-group">
+            <div>
+              <h4 id="ood-instructions" data-zh="新指令组合">New instruction combinations</h4>
+              <p id="ood-instructions-note" data-zh="新指令对调了黑白物料的放置层，也对调了玩具车和杯子的收纳筐。每个模型对每种组合各试 10 次，只有把指定物体放到新位置才算成功。">The instructions swapped the shelf levels for the two materials and the bins for the toy car and cup. Each model ran 10 trials per pairing. Success required placing the correct object at its new destination.</p>
+            </div>
+            <table aria-labelledby="ood-instructions" aria-describedby="ood-instructions-note">
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="任务成功率">Task success rate</th>
+                  <th scope="col">π₀.₅</th>
+                  <th scope="col">GR00T N1.7</th>
+                  <th scope="col">EngineAI Awaken-HI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span data-zh="黑色物料">Black material</span> <span data-zh="→ 上层货架">→ upper shelf</span></th>
+                  <td style="--rate:20%">20%</td>
+                  <td style="--rate:40%">40%</td>
+                  <td style="--rate:100%">100%</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-zh="白色物料">White material</span> <span data-zh="→ 中层货架">→ middle shelf</span></th>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:100%">100%</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-zh="玩具车">Toy car</span> <span data-zh="→ 粉色收纳筐">→ pink bin</span></th>
+                  <td style="--rate:10%">10%</td>
+                  <td style="--rate:20%">20%</td>
+                  <td style="--rate:80%">80%</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span data-zh="杯子">Cup</span> <span data-zh="→ 绿色收纳筐">→ green bin</span></th>
+                  <td style="--rate:10%">10%</td>
+                  <td style="--rate:10%">10%</td>
+                  <td style="--rate:80%">80%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ood-group">
+            <div>
+              <h4 id="ood-objects" data-zh="未见物体">Unseen objects</h4>
+              <p id="ood-objects-note" data-zh="在双手收纳任务中，用机器人后训练时未见过的纸巾和药瓶替换杯子和玩具车。每个模型测试 10 次，每次两件物品同时出现，分别统计完成率。">Tissues and a medicine bottle replaced the cup and toy car. Neither appeared in robot post-training. Each model ran 10 storage trials with both objects, scored separately.</p>
+            </div>
+            <table aria-labelledby="ood-objects" aria-describedby="ood-objects-note">
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="单物体完成率">Object completion rate</th>
+                  <th scope="col">π₀.₅</th>
+                  <th scope="col">GR00T N1.7</th>
+                  <th scope="col">EngineAI Awaken-HI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="纸巾">Tissues</th>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:50%">50%</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="药瓶">Medicine bottle</th>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:0%">0%</td>
+                  <td style="--rate:30%">30%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <hr>
+
+      <section class="sec" id="intro">
+        <h2 id="conclusion" data-zh="结论">Conclusion</h2>
+        <p data-zh="EngineAI Awaken-HI 使用同一个动作专家预测原始人体运动和重定向后的机器人动作。EngineAI Awaken-Human 将 50,000 小时的第一视角双目录像与全身运动对齐。随着预训练数据量增加，留出样本上的动作预测误差按经验幂律下降，下游任务的成功率也随之提高。完成机器人后训练后，同一个策略在八项独立移动操作任务中的平均成功率达到 &lt;strong&gt;93.75%&lt;/strong&gt;。该策略还能够泛化至机器人后训练阶段未见过的物体，以及由熟悉物体与熟悉目标位置构成的新组合。">EngineAI Awaken-HI uses one action expert to predict both original human motion and retargeted robot actions. EngineAI Awaken-Human aligns 50,000 hours of first-person stereo recordings with whole-body motion. With more pretraining data, action prediction error on held-out examples falls along an empirical power law, and success on downstream tasks improves. After robot post-training, one policy averages <strong>93.75%</strong> success on eight individual loco-manipulation tasks. The same policy generalizes to objects unseen during robot post-training and to new pairings of familiar objects and destinations.</p>
+        <a class="report-chip" href="media/awaken-hi-paper.pdf" target="_blank" rel="noopener">
+          <span data-zh="查看论文">Read the paper</span><span aria-hidden="true"><img src="media/paper-arrow.svg" alt="" width="18" height="18"></span>
+        </a>
+      </section>
+
+    </article>
+  </main>
+  </div>
+  <footer class="citation" id="cite">
+    <div class="citation-inner">
+      <h2 data-zh="引用">Citation</h2>
+      <p>EngineAI. Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience. 2026. arXiv:2611.26420.</p>
+      <pre id="bibtex" hidden>@misc{engineai2026awakenhiscalinghumanoidintelligence,
+      title={Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience},
+      author={EngineAI},
+      year={2026},
+      eprint={2611.26420},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2611.26420},
+}</pre>
+      <button class="report-chip" id="copy-bib" type="button" data-zh="复制 BibTeX">Copy BibTeX</button>
+    </div>
+  </footer>
+  <script src="media/localization.js?v=4"></script>
+  <script src="script.js?v=848ac7b9fac7"></script>
+  <script src="media/model-architecture.js?v=11"></script>
+</body>
+</html>
