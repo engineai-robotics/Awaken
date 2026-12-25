@@ -11,8 +11,8 @@
     <link href="styles.css?v=1be53eb27727" rel="stylesheet" />
     <link href="design.css?v=6972b5745dcc" rel="stylesheet" />
     <link href="report.css?v=d358e70e8fec" rel="stylesheet" />
-    <script defer="" src="data.js?v=d0ae5eb2594f"></script>
-    <script defer="" src="app.js?v=80ed2c90bcfa"></script>
+    <script defer="" src="data.js?v=619f9ab303f8"></script>
+    <script defer="" src="app.js?v=130d86451db0"></script>
   </head>
   <body>
     <a class="skip-link" href="#main"> Skip to content </a>
@@ -174,7 +174,7 @@
   <div class="intro-grid">
     <div class="intro-copy">
       <h2 id="benchmark-title">Overview</h2>
-      <p>AWKN-Mark comprises 18 tasks divided into 62 stages to evaluate whole-body manipulation in humanoid robots. Real2Sim results show strong agreement between simulation and real-world performance, with Pearson r = 0.893 and MMRV = 0.079.</p>
+      <p>AWKN-Mark comprises 18 tasks divided into 62 stages to evaluate whole-body manipulation in humanoid robots. Real2Sim results show strong agreement between simulation and real-world performance, with Pearson r = 0.902 and MMRV = 0.0625.</p>
     </div>
     <div class="hero-landing" id="hero-landing">
       <button class="landing-pause" type="button" aria-label="Pause simulation preview" aria-pressed="true">
@@ -617,16 +617,16 @@
         <div class="small-metrics">
           <div>
             <span class="micro">Pearson ↑</span>
-            <strong> 0.893 </strong>
+            <strong> 0.902 </strong>
           </div>
           <div>
             <span class="micro">MMRV ↓</span>
-            <strong> 0.079 </strong>
+            <strong> 0.0625 </strong>
           </div>
         </div>
         <p class="data-note" id="real2sim-data-note">
-          7 evaluation groups · 14 paired observations<br />
-          Each model is averaged equally across seven groups. R4 (Load shelves) is split into G1–G4.
+          4 tasks · 8 paired observations<br />
+          All four tasks have equal weight. The R4 score averages G1–G4 and does not measure success across all stages in a single trial.
         </p>
       </div>
     </div>
@@ -646,7 +646,7 @@
             </tr>
           </thead>
           <tbody id="evidence-rows"></tbody>
-          <tfoot><tr id="evidence-means"><th scope="row">Mean</th></tr></tfoot>
+          <tfoot><tr id="evidence-means"><th scope="row">Four-task mean</th></tr></tfoot>
         </table>
       </div>
     </details>

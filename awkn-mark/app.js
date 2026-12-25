@@ -9549,7 +9549,8 @@ window.AwakenMarkFigures = (() => {
   const x = (n) => 52 + n * 398,
     y = (n) => 340 - n * 292;
   const ticks = [0, 0.2, 0.4, 0.6, 0.8, 1];
-  chart.innerHTML = `<svg viewBox="0 0 500 393" role="group" aria-label="仿真与真机任务成功率散点图"><defs><linearGradient id="scatter-trend" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--orange-light)" stop-opacity=".25"/><stop offset="1" stop-color="var(--text)" stop-opacity=".9"/></linearGradient></defs><title>${evidence.summary.group_count} 个评测组，两类策略的成对成功率</title><desc>横轴是仿真成功率，纵轴是真机成功率。GR00T N1.7 用方形表示，Awaken-HI 用橙色三角形表示。全部 ${evidence.summary.observation_count} 组成对观测的 Pearson r 为 ${evidence.summary.pearson_r === null ? '—' : evidence.summary.pearson_r.toFixed(3)}。</desc>${ticks.map((n) => `<path class="chart-grid" d="M52 ${y(n)}H450 M${x(n)} 48V340"/><text class="tick-text" x="${x(n)}" y="360" text-anchor="middle">${n.toFixed(1)}</text><text class="tick-text" x="38" y="${y(n) + 3}" text-anchor="end">${n.toFixed(1)}</text>`).join('')}<path d="M52 48V340H450" fill="none" stroke="var(--control-border)" stroke-width=".8"/><path d="M52 340L450 48" fill="none" stroke="var(--muted)" stroke-dasharray="6 6" stroke-width="1" opacity=".7"/><path id="pooled-fit" d="M52 ${y(evidence.fit?.start ?? 0)}L450 ${y(evidence.fit?.end ?? 0)}" fill="none" stroke="url(#scatter-trend)" stroke-width="1.6" opacity=".8"/><text class="axis-text" x="251" y="386" text-anchor="middle">仿真任务成功率 →</text><text class="axis-text" x="13" y="200" text-anchor="middle" transform="rotate(-90 13 200)">真机任务成功率 →</text>${seriesData.map((point, index) => `<g class="data-point" data-index="${index}" data-series="${point.series}" tabindex="0" role="img" aria-label="${point.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'} ${escapeHTML(point.group)}：仿真 ${(point.sim * 100).toFixed(0)}%，真机 ${(point.real * 100).toFixed(0)}%"><title>${escapeHTML(point.group)}</title>${point.series === 'groot' ? `<rect x="${x(point.sim) - 4.5}" y="${y(point.real) - 4.5}" width="9" height="9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.3"/>` : `<path d="M${x(point.sim)} ${y(point.real) - 6}l-6 11h12Z" fill="var(--orange-light)" stroke="var(--orange-light)" stroke-width=".4"/>`}<text class="point-label" x="${x(point.sim) + point.dx}" y="${y(point.real) + point.dy}">${escapeHTML(point.groups.join(' + '))}</text></g>`).join('')}</svg><div class="chart-tooltip" hidden></div>`;
+  const successRate = (value) => (Math.round((value + Number.EPSILON) * 10000) / 100).toFixed(2) + '%';
+  chart.innerHTML = `<svg viewBox="0 0 500 393" role="group" aria-label="仿真与真机任务成功率散点图"><defs><linearGradient id="scatter-trend" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--orange-light)" stop-opacity=".25"/><stop offset="1" stop-color="var(--text)" stop-opacity=".9"/></linearGradient></defs><title>${evidence.summary.group_count} 个任务，两类策略的成对成功率</title><desc>横轴是仿真成功率，纵轴是真机成功率。GR00T N1.7 用方形表示，Awaken-HI 用橙色三角形表示。全部 ${evidence.summary.observation_count} 组成对观测的 Pearson r 为 ${evidence.summary.pearson_r === null ? '—' : evidence.summary.pearson_r.toFixed(3)}。</desc>${ticks.map((n) => `<path class="chart-grid" d="M52 ${y(n)}H450 M${x(n)} 48V340"/><text class="tick-text" x="${x(n)}" y="360" text-anchor="middle">${n.toFixed(1)}</text><text class="tick-text" x="38" y="${y(n) + 3}" text-anchor="end">${n.toFixed(1)}</text>`).join('')}<path d="M52 48V340H450" fill="none" stroke="var(--control-border)" stroke-width=".8"/><path d="M52 340L450 48" fill="none" stroke="var(--muted)" stroke-dasharray="6 6" stroke-width="1" opacity=".7"/><path id="pooled-fit" d="M52 ${y(evidence.fit?.start ?? 0)}L450 ${y(evidence.fit?.end ?? 0)}" fill="none" stroke="url(#scatter-trend)" stroke-width="1.6" opacity=".8"/><text class="axis-text" x="251" y="386" text-anchor="middle">仿真任务成功率 →</text><text class="axis-text" x="13" y="200" text-anchor="middle" transform="rotate(-90 13 200)">真机任务成功率 →</text>${seriesData.map((point, index) => `<g class="data-point" data-index="${index}" data-series="${point.series}" tabindex="0" role="img" aria-label="${point.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'} ${escapeHTML(point.group)}：仿真 ${successRate(point.sim)}，真机 ${successRate(point.real)}"><title>${escapeHTML(point.group)}</title>${point.series === 'groot' ? `<rect x="${x(point.sim) - 4.5}" y="${y(point.real) - 4.5}" width="9" height="9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.3"/>` : `<path d="M${x(point.sim)} ${y(point.real) - 6}l-6 11h12Z" fill="var(--orange-light)" stroke="var(--orange-light)" stroke-width=".4"/>`}<text class="point-label" x="${x(point.sim) + point.dx}" y="${y(point.real) + point.dy}">${escapeHTML(point.groups.join(' + '))}</text></g>`).join('')}</svg><div class="chart-tooltip" hidden></div>`;
   if (!evidence.fit) $('#pooled-fit').style.display = 'none';
   const tooltip = $('.chart-tooltip', chart);
   tooltip.id = 'scatter-inspection';
@@ -9558,9 +9559,9 @@ window.AwakenMarkFigures = (() => {
   const pairLinks = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   pairLinks.setAttribute('aria-hidden', 'true');
   pairLinks.setAttribute('class', 'chart-pair-links');
-  for (const group of new Set(evidence.observations.map((row) => row.group))) {
-    const a = evidence.observations.find((row) => row.group === group && row.series === 'groot');
-    const b = evidence.observations.find((row) => row.group === group && row.series === 'self');
+  for (const group of new Set(evidence.task_pairs.map((row) => row.group))) {
+    const a = evidence.task_pairs.find((row) => row.group === group && row.series === 'groot');
+    const b = evidence.task_pairs.find((row) => row.group === group && row.series === 'self');
     if (!a || !b) continue;
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', `M${x(a.sim)} ${y(a.real)}L${x(b.sim)} ${y(b.real)}`);
@@ -9589,10 +9590,10 @@ window.AwakenMarkFigures = (() => {
     tooltip.hidden = !point;
     if (!point) return;
     element.setAttribute('aria-describedby', tooltip.id);
-    const rows = evidence.observations.filter((row) =>
+    const rows = evidence.task_pairs.filter((row) =>
       groups.has(row.group) && (seriesFilter === 'all' || row.series === seriesFilter),
     );
-    tooltip.innerHTML = `<strong>${escapeHTML(point.group)}</strong>${rows.map((row) => `<div class="chart-tooltip-row"><span>${row.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'}${groups.size > 1 ? ' / ' + escapeHTML(row.group) : ''}</span><span>SIM ${(row.sim * 100).toFixed(0)}%</span><span>REAL ${(row.real * 100).toFixed(0)}%</span></div>`).join('')}`;
+    tooltip.innerHTML = `<strong>${escapeHTML(point.group)}</strong>${rows.map((row) => `<div class="chart-tooltip-row"><span>${row.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'}${groups.size > 1 ? ' / ' + escapeHTML(row.group) : ''}</span><span>SIM ${successRate(row.sim)}</span><span>REAL ${successRate(row.real)}</span></div>`).join('')}`;
     const pointRect = element.getBoundingClientRect(),
       chartRect = chart.getBoundingClientRect();
     tooltip.style.left = `${Math.max(4, Math.min(chartRect.width - tooltip.offsetWidth - 4, pointRect.left - chartRect.left + 16))}px`;
@@ -9650,17 +9651,25 @@ window.AwakenMarkFigures = (() => {
     { key: 'self', name: 'Awaken-HI' },
     { key: 'groot', name: 'GR00T N1.7' },
   ];
-  const successRate = (value) => (value * 100).toFixed(2) + '%';
   const taskNames = { R1: '收纳药品', R4: '货架上货', R6: '分拣物品', R7: '取回篮筐' };
-  for (const [group, { task, stages }] of Object.entries(evidence.groups)) {
+  function addEvidenceRow(group, label, observations) {
     const row = $('#evidence-rows').insertRow();
     const heading = document.createElement('th');
     heading.scope = 'row';
-    heading.textContent = [task, taskNames[task], group === task ? '' : group, stages].filter(Boolean).join(' · ');
+    heading.textContent = label;
     row.append(heading);
     for (const { key } of metricSeries) {
-      const result = evidence.observations.find((item) => item.series === key && item.group === group);
+      const result = observations.find((item) => item.series === key && item.group === group);
       for (const field of ['real', 'sim']) row.insertCell().textContent = successRate(result[field]);
+    }
+  }
+  for (const [task, name] of Object.entries(taskNames)) {
+    const groups = Object.entries(evidence.groups).filter(([, info]) => info.task === task);
+    const detail = groups.length > 1 ? '阶段组平均' : groups[0][1].stages;
+    addEvidenceRow(task, [task, name, detail].join(' · '), evidence.task_pairs);
+    if (groups.length > 1) {
+      for (const [group, { stages }] of groups)
+        addEvidenceRow(group, [task, group, stages].join(' · '), evidence.observations);
     }
   }
   for (const { key } of metricSeries) {
@@ -12959,7 +12968,8 @@ window.AwakenMarkFigures = (() => {
   const x = (n) => 52 + n * 398,
     y = (n) => 340 - n * 292;
   const ticks = [0, 0.2, 0.4, 0.6, 0.8, 1];
-  chart.innerHTML = `<svg viewBox="0 0 500 393" role="group" aria-label="Simulation vs. real-world task success scatter plot"><defs><linearGradient id="scatter-trend" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--orange-light)" stop-opacity=".25"/><stop offset="1" stop-color="var(--text)" stop-opacity=".9"/></linearGradient></defs><title>${evidence.summary.group_count}  evaluation groups, paired success rates for two policy types</title><desc>The horizontal axis shows simulation success and the vertical axis shows real-world success. Squares indicate GR00T N1.7; orange triangles indicate Awaken-HI. Across all  ${evidence.summary.observation_count}  paired observations have Pearson r =  ${evidence.summary.pearson_r === null ? '—' : evidence.summary.pearson_r.toFixed(3)}.</desc>${ticks.map((n) => `<path class="chart-grid" d="M52 ${y(n)}H450 M${x(n)} 48V340"/><text class="tick-text" x="${x(n)}" y="360" text-anchor="middle">${n.toFixed(1)}</text><text class="tick-text" x="38" y="${y(n) + 3}" text-anchor="end">${n.toFixed(1)}</text>`).join('')}<path d="M52 48V340H450" fill="none" stroke="var(--control-border)" stroke-width=".8"/><path d="M52 340L450 48" fill="none" stroke="var(--muted)" stroke-dasharray="6 6" stroke-width="1" opacity=".7"/><path id="pooled-fit" d="M52 ${y(evidence.fit?.start ?? 0)}L450 ${y(evidence.fit?.end ?? 0)}" fill="none" stroke="url(#scatter-trend)" stroke-width="1.6" opacity=".8"/><text class="axis-text" x="251" y="386" text-anchor="middle">Simulation task success →</text><text class="axis-text" x="13" y="200" text-anchor="middle" transform="rotate(-90 13 200)">Real-world task success →</text>${seriesData.map((point, index) => `<g class="data-point" data-index="${index}" data-series="${point.series}" tabindex="0" role="img" aria-label="${point.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'} ${escapeHTML(point.group)}: Simulation ${(point.sim * 100).toFixed(0)}%, Real world ${(point.real * 100).toFixed(0)}%"><title>${escapeHTML(point.group)}</title>${point.series === 'groot' ? `<rect x="${x(point.sim) - 4.5}" y="${y(point.real) - 4.5}" width="9" height="9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.3"/>` : `<path d="M${x(point.sim)} ${y(point.real) - 6}l-6 11h12Z" fill="var(--orange-light)" stroke="var(--orange-light)" stroke-width=".4"/>`}<text class="point-label" x="${x(point.sim) + point.dx}" y="${y(point.real) + point.dy}">${escapeHTML(point.groups.join(' + '))}</text></g>`).join('')}</svg><div class="chart-tooltip" hidden></div>`;
+  const successRate = (value) => (Math.round((value + Number.EPSILON) * 10000) / 100).toFixed(2) + '%';
+  chart.innerHTML = `<svg viewBox="0 0 500 393" role="group" aria-label="Simulation vs. real-world task success scatter plot"><defs><linearGradient id="scatter-trend" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--orange-light)" stop-opacity=".25"/><stop offset="1" stop-color="var(--text)" stop-opacity=".9"/></linearGradient></defs><title>${evidence.summary.group_count} tasks, paired success rates for two policy types</title><desc>The horizontal axis shows simulation success and the vertical axis shows real-world success. Squares indicate GR00T N1.7; orange triangles indicate Awaken-HI. Across all  ${evidence.summary.observation_count}  paired observations have Pearson r =  ${evidence.summary.pearson_r === null ? '—' : evidence.summary.pearson_r.toFixed(3)}.</desc>${ticks.map((n) => `<path class="chart-grid" d="M52 ${y(n)}H450 M${x(n)} 48V340"/><text class="tick-text" x="${x(n)}" y="360" text-anchor="middle">${n.toFixed(1)}</text><text class="tick-text" x="38" y="${y(n) + 3}" text-anchor="end">${n.toFixed(1)}</text>`).join('')}<path d="M52 48V340H450" fill="none" stroke="var(--control-border)" stroke-width=".8"/><path d="M52 340L450 48" fill="none" stroke="var(--muted)" stroke-dasharray="6 6" stroke-width="1" opacity=".7"/><path id="pooled-fit" d="M52 ${y(evidence.fit?.start ?? 0)}L450 ${y(evidence.fit?.end ?? 0)}" fill="none" stroke="url(#scatter-trend)" stroke-width="1.6" opacity=".8"/><text class="axis-text" x="251" y="386" text-anchor="middle">Simulation task success →</text><text class="axis-text" x="13" y="200" text-anchor="middle" transform="rotate(-90 13 200)">Real-world task success →</text>${seriesData.map((point, index) => `<g class="data-point" data-index="${index}" data-series="${point.series}" tabindex="0" role="img" aria-label="${point.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'} ${escapeHTML(point.group)}: Simulation ${successRate(point.sim)}, Real world ${successRate(point.real)}"><title>${escapeHTML(point.group)}</title>${point.series === 'groot' ? `<rect x="${x(point.sim) - 4.5}" y="${y(point.real) - 4.5}" width="9" height="9" fill="var(--surface)" stroke="var(--text)" stroke-width="1.3"/>` : `<path d="M${x(point.sim)} ${y(point.real) - 6}l-6 11h12Z" fill="var(--orange-light)" stroke="var(--orange-light)" stroke-width=".4"/>`}<text class="point-label" x="${x(point.sim) + point.dx}" y="${y(point.real) + point.dy}">${escapeHTML(point.groups.join(' + '))}</text></g>`).join('')}</svg><div class="chart-tooltip" hidden></div>`;
   if (!evidence.fit) $('#pooled-fit').style.display = 'none';
   const tooltip = $('.chart-tooltip', chart);
   tooltip.id = 'scatter-inspection';
@@ -12968,9 +12978,9 @@ window.AwakenMarkFigures = (() => {
   const pairLinks = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   pairLinks.setAttribute('aria-hidden', 'true');
   pairLinks.setAttribute('class', 'chart-pair-links');
-  for (const group of new Set(evidence.observations.map((row) => row.group))) {
-    const a = evidence.observations.find((row) => row.group === group && row.series === 'groot');
-    const b = evidence.observations.find((row) => row.group === group && row.series === 'self');
+  for (const group of new Set(evidence.task_pairs.map((row) => row.group))) {
+    const a = evidence.task_pairs.find((row) => row.group === group && row.series === 'groot');
+    const b = evidence.task_pairs.find((row) => row.group === group && row.series === 'self');
     if (!a || !b) continue;
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', `M${x(a.sim)} ${y(a.real)}L${x(b.sim)} ${y(b.real)}`);
@@ -12999,10 +13009,10 @@ window.AwakenMarkFigures = (() => {
     tooltip.hidden = !point;
     if (!point) return;
     element.setAttribute('aria-describedby', tooltip.id);
-    const rows = evidence.observations.filter((row) =>
+    const rows = evidence.task_pairs.filter((row) =>
       groups.has(row.group) && (seriesFilter === 'all' || row.series === seriesFilter),
     );
-    tooltip.innerHTML = `<strong>${escapeHTML(point.group)}</strong>${rows.map((row) => `<div class="chart-tooltip-row"><span>${row.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'}${groups.size > 1 ? ' / ' + escapeHTML(row.group) : ''}</span><span>SIM ${(row.sim * 100).toFixed(0)}%</span><span>REAL ${(row.real * 100).toFixed(0)}%</span></div>`).join('')}`;
+    tooltip.innerHTML = `<strong>${escapeHTML(point.group)}</strong>${rows.map((row) => `<div class="chart-tooltip-row"><span>${row.series === 'self' ? 'Awaken-HI' : 'GR00T N1.7'}${groups.size > 1 ? ' / ' + escapeHTML(row.group) : ''}</span><span>SIM ${successRate(row.sim)}</span><span>REAL ${successRate(row.real)}</span></div>`).join('')}`;
     const pointRect = element.getBoundingClientRect(),
       chartRect = chart.getBoundingClientRect();
     tooltip.style.left = `${Math.max(4, Math.min(chartRect.width - tooltip.offsetWidth - 4, pointRect.left - chartRect.left + 16))}px`;
@@ -13060,17 +13070,25 @@ window.AwakenMarkFigures = (() => {
     { key: 'self', name: 'Awaken-HI' },
     { key: 'groot', name: 'GR00T N1.7' },
   ];
-  const successRate = (value) => (value * 100).toFixed(2) + '%';
   const taskNames = { R1: 'Stow medicine', R4: 'Load shelves', R6: 'Sort objects', R7: 'Retrieve basket' };
-  for (const [group, { task, stages }] of Object.entries(evidence.groups)) {
+  function addEvidenceRow(group, label, observations) {
     const row = $('#evidence-rows').insertRow();
     const heading = document.createElement('th');
     heading.scope = 'row';
-    heading.textContent = [task, taskNames[task], group === task ? '' : group, stages].filter(Boolean).join(' · ');
+    heading.textContent = label;
     row.append(heading);
     for (const { key } of metricSeries) {
-      const result = evidence.observations.find((item) => item.series === key && item.group === group);
+      const result = observations.find((item) => item.series === key && item.group === group);
       for (const field of ['real', 'sim']) row.insertCell().textContent = successRate(result[field]);
+    }
+  }
+  for (const [task, name] of Object.entries(taskNames)) {
+    const groups = Object.entries(evidence.groups).filter(([, info]) => info.task === task);
+    const detail = groups.length > 1 ? 'Stage group mean' : groups[0][1].stages;
+    addEvidenceRow(task, [task, name, detail].join(' · '), evidence.task_pairs);
+    if (groups.length > 1) {
+      for (const [group, { stages }] of groups)
+        addEvidenceRow(group, [task, group, stages].join(' · '), evidence.observations);
     }
   }
   for (const { key } of metricSeries) {
